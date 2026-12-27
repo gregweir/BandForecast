@@ -1,12 +1,19 @@
 # BandForecast
 
+[![Pre-release: 0.141.0](badges/preview.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
+[![Windows 11 x64](badges/platform.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
+[![Licence: MIT](badges/licence.svg)](../LICENSE)
+[![Predictions: experimental](badges/predictions.svg)](../RELEASE-NOTES.md#optional-separate-model)
+
 Developed by **Greg Weir, VA1GW**, for **Tartanleaf**. Published by **Tartanleaf.com Inc.**
 
 BandForecast is a free Windows desktop app for amateur radio listeners. Pick a destination to see which band, frequency and direction to try now. The 24-hour planner helps you choose when to listen again.
 
 ## Get started
 
-Read the [Windows preview notes](../RELEASE-NOTES.md) for the download names, checksums and setup instructions. Both BandForecast and the optional LogX_AI copy of VOACAPL are unsigned. If Windows blocks a file or you are unsure of its origin, stop and leave your protections on.
+[Download BandForecast 0.141.0 for Windows](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0). Under **Assets**, choose **`BandForecast-0.141.0-win-x64.zip`**. See the [Windows preview notes](../RELEASE-NOTES.md) for checksums and setup instructions.
+
+Both BandForecast and the optional LogX_AI copy of VOACAPL are unsigned. If Windows blocks a file or you are unsure of its origin, stop and leave your protections on.
 
 **Before downloading VOACAPL** — We couldn’t verify the exact MinGW runtime version in the tested LogX_AI v1.2-beta12 copy, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
 
