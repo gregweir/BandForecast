@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="GridHints.bin.gz" WithCulture="false" LogicalName="BandForecast.GridHints" />
+    <EmbeddedResource Include="Places.tsv.gz" LogicalName="BandForecast.Places" />
+    <EmbeddedResource Include="Countries.tsv" LogicalName="BandForecast.Countries" />
+  </ItemGroup>
+</Project>

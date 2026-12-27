@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RuntimeIdentifiers>win-x64;linux-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
+    <DefineConstants Condition="Exists('PracticeOnly')">$(DefineConstants);PRACTICE_ONLY</DefineConstants>
+    <DefineConstants Condition="'$(ExternalOnly)' == 'true'">$(DefineConstants);EXTERNAL_ONLY</DefineConstants>
+    <DefineConstants Condition="'$(SharedModelRuntime)' == 'true'">$(DefineConstants);SHARED_MODEL_RUNTIME</DefineConstants>
+    <ApplicationIcon Condition="Exists('BandForecast.ico')">BandForecast.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="../LICENSE;../LICENSING.md" Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+    <AvaloniaResource Include="Tartanleaf.png" Condition="Exists('Tartanleaf.png')"/>
+    <AvaloniaResource Include="BandForecast.ico" Condition="Exists('BandForecast.ico')"/>
+    <Content Include="../Notices/*" Link="Notices/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+    <ProjectReference Include="../Core/BandForecast.Core.csproj"/>
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603"/>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2"/>
+    <PackageReference Include="Avalonia.BuildServices" Version="12.0.0" ExcludeAssets="all" PrivateAssets="all"/>
+  </ItemGroup>
+</Project>

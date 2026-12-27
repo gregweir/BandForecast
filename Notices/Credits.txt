@@ -1,0 +1,43 @@
+BandForecast acknowledgements
+
+The original application is MIT-licensed. See LICENSE and LICENSING.md.
+The following materials retain their own terms. Keep this folder with the app.
+
+Desktop software
+
+The application uses .NET, Avalonia, MicroCom, Tmds.DBus, MQTTnet, SkiaSharp
+and HarfBuzzSharp. Windows packages also include ANGLE. See the individual
+licences, Avalonia-NOTICE.md, Dotnet-third-party.txt, Native-components.txt,
+Apache-2.0.txt and Skia-HarfBuzz-third-party.txt. Some credits are specific
+to a platform or build of a dependency.
+
+This software is based in part on the work of the Independent JPEG Group.
+Portions of this software are copyright © 2024 The FreeType Project
+(www.freetype.org). All rights reserved. FreeType is used under the
+FreeType Project License.
+This product includes DNG technology under license by Adobe Systems Incorporated.
+
+Location and frequency information
+
+Town lookup uses modified GeoNames data under CC BY 4.0. Made with Natural
+Earth. See GeoNames.txt and NaturalEarth.txt for the original sources.
+The band guide is an unofficial summary of selected Canadian ISED and US FCC
+rules. It contains independently written logic and listening examples.
+Consult RBR-4 and 47 CFR Part 97 before transmitting. RAC and ARRL voluntary
+band plans are external references. No association charts are included.
+
+Optional online information
+
+Space weather comes from NOAA's Space Weather Prediction Center. The F10.7
+radio flux is measured in Penticton, Canada. BandForecast writes its own
+listening guidance. It is experimental and carries no government endorsement.
+https://www.swpc.noaa.gov/  https://www.weather.gov/disclaimer
+
+FT8 reports come from PSK Reporter by Philip Gladstone. Tom Fanning M0LTE
+provides the MQTT feed at https://www.mqtt.pskreporter.info/
+Reverse Beacon Network reports are provided by HamQTH.com. You can support
+HamQTH by registering at https://www.hamqth.com/register and keeping your
+profile current. Registration is optional.
+
+No external service data is licensed under BandForecast's MIT grant.
+Reports can be incomplete. Predictions remain experimental.

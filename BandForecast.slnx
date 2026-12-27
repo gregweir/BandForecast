@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Core/BandForecast.Core.csproj"/>
+  <Project Path="Desktop/BandForecast.csproj"/>
+  <Project Path="Tests/BandForecast.Tests.csproj"/>
+</Solution>

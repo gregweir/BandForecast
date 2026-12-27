@@ -1,0 +1,22 @@
+Offline town lookup
+
+Contains GeoNames geographical data © GeoNames contributors, https://www.geonames.org/
+Licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Source https://download.geonames.org/export/dump/ (24 December 2026 snapshot)
+BandForecast joined town names to regions and countries, retained time zone IDs, converted coordinates to
+four-character Maidenhead grids, removed unused fields and duplicates, sorted by
+population and compressed the list. Coverage and locations are approximate.
+GeoNames does not endorse BandForecast.
+
+Gazetteer acknowledgements from https://www.geonames.org/about.html
+Contains Ordnance Survey data © Crown copyright and database right 2010.
+Contains public sector information licensed under the Open Government Licence v1.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/
+BandForecast uses the gazetteer and does not include the postal-code database.
+
+Input SHA-256 hashes for Tools/build_places.py
+cities500.zip 7dfc2a1911bfb80b4f6b0d943860b00178be4dfc1fd16a694f69992a48582c07
+countryInfo.txt 79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04
+admin1CodesASCII.txt f8f097f17c62ce2d751a235be3cae5ca5d099c5794d8eab3afb0385f08f05813

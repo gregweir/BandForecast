@@ -1,0 +1,31 @@
+# Build and test output
+[Bb]in/
+[Oo]bj/
+/output-*/
+/artifacts/
+TestResults/
+__pycache__/
+*.zip
+*.log
+
+# Local development
+.vs/
+.idea/
+*.user
+*.suo
+.env
+*.pfx
+
+# Personal settings and cached observations
+profile-v1.json
+local-voacapl.json
+rbn-delay.json
+swpc/
+
+# Separately installed model and optional branding
+/voacapl/
+/VOACAPL/
+voacapl.exe
+/Desktop/Tartanleaf.png
+/Desktop/BandForecast.ico
+/Desktop/PracticeOnly

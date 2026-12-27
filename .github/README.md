@@ -1,0 +1,21 @@
+# BandForecast
+
+Developed by **Greg Weir, VA1GW**, for **Tartanleaf**. Published by **Tartanleaf.com Inc.**
+
+BandForecast is a free Windows desktop app for amateur radio listeners. Pick a destination to see which band, frequency and direction to try now. The 24-hour planner helps you choose when to listen again.
+
+## Get started
+
+Read the [Windows preview notes](../RELEASE-NOTES.md) for the download names, checksums and setup instructions. Both BandForecast and the optional LogX_AI copy of VOACAPL are unsigned. If Windows blocks a file or you are unsure of its origin, stop and leave your protections on.
+
+Use **Explore sample** to try the controls with made-up conditions. For **experimental predictions**, connect a separate copy of VOACAPL. The model estimates typical conditions for the month. Recent reception reports and space weather are off in a new profile. After an upgrade, previously enabled feeds can reconnect automatically.
+
+## Help and feedback
+
+- [What stays on your computer and what online services receive](../PRIVACY.md)
+- [Report a security concern privately](../SECURITY.md)
+- For a bug, an accessibility problem or a suggestion, choose **Issues → New issue**. Keep personal details out of public posts.
+
+## Build and licence
+
+See the [build guide](../BUILD.md) for the Windows x64 source build. The original BandForecast code is available under the [MIT licence](../LICENSE). [Branding and third-party terms](../LICENSING.md) are separate.

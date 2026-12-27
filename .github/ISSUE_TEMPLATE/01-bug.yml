@@ -1,0 +1,51 @@
+name: "Report a problem"
+description: "Something broke, a setting did not stick or the app showed unexpected information."
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public, including its title.** For possible security problems or exposed personal data, stop and read SECURITY.md on the project page.
+
+        Use a fictional example. Leave out callsigns, real grids, file paths, profiles, logs and identifying screenshots. Predictions are experimental. A quiet band or missing reports alone cannot tell us whether the software failed.
+  - type: input
+    id: environment
+    attributes:
+      label: "Which BandForecast and Windows versions are you using?"
+      description: "Find the app version in More tools > About or Settings > About. If it will not open, check the ZIP name."
+      placeholder: "For example, 0.140.0 on Windows 11. If unsure, say so."
+    validations:
+      required: true
+  - type: dropdown
+    id: view
+    attributes:
+      label: "What were you using?"
+      options:
+        - "Setup or connecting VOACAPL"
+        - "Sample (practice)"
+        - "Predictions (experimental)"
+        - "Reception reports, weather or alerts"
+        - "Something else or unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "What did you do?"
+      description: "A few steps are enough. For a planner problem, add the example band, mode, time and time zone if relevant."
+      placeholder: "I chose Explore sample and opened 24 hours."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What did you expect, and what happened instead?"
+      placeholder: "I expected a chart, but the panel was empty."
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I checked the title and report for personal information and security details."
+          required: true

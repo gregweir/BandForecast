@@ -1,0 +1,36 @@
+name: "Tell us what was confusing or hard to use"
+description: "Share a first-time experience, keyboard problem, screen reader issue or confusing instruction."
+title: "[Usability] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public, including its title.** For possible security problems or exposed personal data, stop and read SECURITY.md on the project page.
+
+        No radio knowledge is needed. Use a fictional example. Leave out callsigns, real grids, paths, logs, screenshots, recordings and medical details. Predictions are experimental.
+  - type: textarea
+    id: task
+    attributes:
+      label: "What were you trying to do?"
+      placeholder: "I wanted to know what setting to use to hear voices."
+    validations:
+      required: true
+  - type: textarea
+    id: obstacle
+    attributes:
+      label: "Where did you get stuck?"
+      description: "Describe what you saw or heard and what you expected. You do not need to propose a fix."
+      placeholder: "I found a frequency, but I did not know what LSB meant."
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: "What were you using? (optional)"
+      description: "For example, the app version, Sample or Predictions, keyboard, Narrator, NVDA, larger text or display scaling."
+  - type: checkboxes
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I checked the title and report for personal information and security details."
+          required: true

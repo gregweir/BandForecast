@@ -1,0 +1,28 @@
+name: "Suggest an improvement"
+description: "Describe something you would like to do more easily in BandForecast."
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public, including its title.** For possible security problems or exposed personal data, stop and read SECURITY.md on the project page.
+
+        Please check for a similar suggestion first. Use a fictional example without callsigns, real grids, private files or screenshots. BandForecast is a listening planner. Predictions are experimental.
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What would you like to do, and why?"
+      placeholder: "I want to compare two possible listening times without losing my place."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What would make that easier? (optional)"
+      description: "A short example is enough."
+  - type: checkboxes
+    attributes:
+      label: "Before posting"
+      options:
+        - label: "I checked the title and suggestion for personal information and security details."
+          required: true
