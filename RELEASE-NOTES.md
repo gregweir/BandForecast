@@ -1,4 +1,4 @@
-# BandForecast 0.140.0 · Windows preview
+# BandForecast 0.141.0 · Windows preview
 
 Developed by **Greg Weir, VA1GW**, for **Tartanleaf**. Published by **Tartanleaf.com Inc.**
 
@@ -8,14 +8,16 @@ BandForecast helps you decide what to listen to on amateur radio. Choose a desti
 
 **Both programs are unsigned.** Windows SmartScreen warned when we opened BandForecast in testing. The optional LogX_AI copy of VOACAPL is also unsigned. If Windows blocks a file or you cannot verify its origin, stop and leave your protections on. You can explore BandForecast without installing VOACAPL.
 
-## New in 0.140.0
+## New in 0.141.0
+
+Setup and town search now keep their buttons readable when Windows switches between light and dark modes. You can continue without restarting setup.
 
 Choose **More tools → About**, or **About** at the bottom of Settings, to check the app version, developer, publisher and licence. Press Escape or choose **Close** to return.
 
 ## Choose your download
 
-- **For listeners**, choose `BandForecast-0.140.0-win-x64.zip` (52.6 MB). Includes the .NET runtime. No administrator access, account, subscription or radio-control software required.
-- **For developers**, choose `BandForecast-0.140.0-source.zip` (4.0 MB). See `BUILD.md` for the .NET 10.0.405 build and tests. This preview covers Windows x64 only.
+- **For listeners**, choose `BandForecast-0.141.0-win-x64.zip` (52.6 MB). Includes the .NET runtime. No administrator access, account, subscription or radio-control software required.
+- **For developers**, choose `BandForecast-0.141.0-source.zip` (4.0 MB). See `BUILD.md` for the .NET 10.0.405 build and tests. This preview covers Windows x64 only.
 
 Look for these exact filenames under **Assets**. GitHub also lists automatic **Source code** archives. Those are repository snapshots. The checksums below apply only to the two named ZIPs.
 
@@ -64,15 +66,15 @@ Close BandForecast before updating. Extract the new version into a new folder an
 
 **Suspect a security problem or a privacy leak?** Follow the [private reporting guide](SECURITY.md). Keep the details out of public issues.
 
-For ordinary problems, check for an existing report under **Issues** if available. Choose the form for a bug, usability feedback or a suggestion. Use a made-up location. For example, “In 0.140.0 on Windows 11, I chose Explore sample and opened 24 hours. I expected the chart but saw a blank panel.”
+For ordinary problems, check for an existing report under **Issues** if available. Choose the form for a bug, usability feedback or a suggestion. Use a made-up location. For example, “In 0.141.0 on Windows 11, I chose Explore sample and opened 24 hours. I expected the chart but saw a blank panel.”
 
 Leave out callsigns, real grids, personal file paths, profiles, logs and unedited screenshots. Keep security-sensitive details out of public reports.
 
 ## Verify a download
 
-In PowerShell, run `Get-FileHash -Algorithm SHA256 .\BandForecast-0.140.0-win-x64.zip` in the download folder. Substitute the source filename if needed. Compare the full result with a trusted copy of the matching line below. Stop if they differ. A match checks file integrity. It does not authenticate the publisher.
+In PowerShell, run `Get-FileHash -Algorithm SHA256 .\BandForecast-0.141.0-win-x64.zip` in the download folder. Substitute the source filename if needed. Compare the full result with a trusted copy of the matching line below. Stop if they differ. A match checks file integrity. It does not authenticate the publisher.
 
 ```text
-2BD38051DC57673C505EBA81DA350D76BA5FB97EB1C201014D8814B56826E50A  BandForecast-0.140.0-source.zip
-DABF3479E016B6BB56EC4BC87CE16E3D08399B8BB90D041CAD92AFF7A51811FD  BandForecast-0.140.0-win-x64.zip
+68EDE8C3A450F5F7BC4F11283E3B35636DA70C6E34CC5DD515E8D59F8F024FA8  BandForecast-0.141.0-source.zip
+05D731B4A7BB71C1C35923E094AC925EB303F5AAC0D023D6A8C0212EA954CB14  BandForecast-0.141.0-win-x64.zip
 ```

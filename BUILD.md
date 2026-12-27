@@ -1,4 +1,4 @@
-# Build BandForecast 0.140.0 for Windows x64
+# Build BandForecast 0.141.0 for Windows x64
 
 Use Windows x64, PowerShell 7 and the .NET 10.0.405 SDK. Extract the source
 into an empty folder, open PowerShell there and review the script before use.

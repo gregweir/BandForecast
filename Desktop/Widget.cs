@@ -33,10 +33,10 @@ internal sealed partial class Widget : Window
     private Station Station => prefs.Station;
     private bool Dark => ActualThemeVariant == ThemeVariant.Dark;
     private static IBrush Paint(string s) => Brush.Parse("#"+s);
-    private IBrush Ink => Paint(Dark?"EDF6F4":"15363A");
-    private IBrush Muted => Paint(Dark?"AAC3C4":"48646B");
-    private IBrush Accent => Paint(Dark?"81E5C5":"00665C");
-    private IBrush Surface => Paint(Dark?"20373D":"FFFFFF");
+    private IBrush Ink => ThemeBrush("15363A","EDF6F4");
+    private IBrush Muted => ThemeBrush("48646B","AAC3C4");
+    private IBrush Accent => ThemeBrush("00665C","81E5C5");
+    private IBrush Surface => ThemeBrush("FFFFFF","20373D");
     private static StackPanel Stack(double spacing=8) => new(){Spacing=spacing};
     private double FontScale=>prefs.LargerText?1.25:1;
     private TextBlock Text(string value,double size=14,IBrush? color=null,bool bold=false,bool reading=false)
@@ -140,7 +140,11 @@ internal sealed partial class Widget : Window
                Station.Pattern().Active && (change.PreviousSize.Height<500)!=(change.NewSize.Height<500))
                 RenderPage();
         };
-        ActualThemeVariantChanged+=(_,_)=>{if(!editing && !setupOpen && IsVisible) RenderPage();};
+        ActualThemeVariantChanged+=(_,_)=>
+        {
+            if(setupOpen)RefreshSetupTheme();
+            else if(!editing && IsVisible)RenderPage();
+        };
         Closing+=(_,_)=>{if(!setupOpen)Save();};
         alertTimer.Tick+=(_,_)=>CheckAlerts();
         spotTimer.Tick+=(_,_)=>{UpdateReports();_=PollFeed();};
@@ -273,6 +277,8 @@ internal sealed partial class Widget : Window
             return;
         }
         updateSetupClock=null;
+        setupBrushes.Clear();
+        setupBrand=null;
         if(start.ToUnixTimeSeconds()/3600!=SessionNow.ToUnixTimeSeconds()/3600)ResetTime();
         PrepareForecast();
         SyncAlerts();
@@ -656,7 +662,50 @@ internal sealed partial class Widget : Window
         }
         if(!setupOpen)throw new InvalidOperationException("Setup skipped on a fresh profile");
         RenderPage();
+        async Task CheckSetupTheme(ThemeVariant theme, Control focus, TextBlock label, string snapshot)
+        {
+            if(!focus.Focus(NavigationMethod.Tab))throw new InvalidOperationException("Cannot focus setup control");
+            await Task.Delay(100);
+            RequestedThemeVariant=theme;
+            await Snap(snapshot);
+            bool dark=theme==ThemeVariant.Dark;
+            if(ActualThemeVariant!=theme || Content is not Border root ||
+                root.Background is not ISolidColorBrush background ||
+                background.Color!=Color.Parse(dark?"#11262B":"#EEF3F0") ||
+                label.Foreground is not ISolidColorBrush ink || ink.Color!=Color.Parse(dark?"#EDF6F4":"#15363A"))
+                throw new InvalidOperationException("Setup palette did not follow "+theme);
+            if(FocusManager?.GetFocusedElement()!=focus || !label.IsEffectivelyVisible || TopLevel.GetTopLevel(label)!=this)
+                throw new InvalidOperationException("Theme switch replaced the active setup controls");
+        }
         await Snap("first-setup");
+        Click("Larger text");
+        await Task.Delay(200);
+        var largeButton=this.GetVisualDescendants().OfType<Button>().Single(b=>b.Content as string=="Standard text");
+        var setupHeading=this.GetVisualDescendants().OfType<TextBlock>().Single(t=>t.Text=="Where are you listening?");
+        await CheckSetupTheme(ThemeVariant.Dark,largeButton,setupHeading,"large-setup-dark");
+        await CheckSetupTheme(ThemeVariant.Light,largeButton,setupHeading,"large-setup-light");
+        if(LocalInstallation.Supported && !Bundled)
+        {
+            var pendingPicker=ChooseInstallation(null);
+            await Task.Delay(250);
+            var picker=OwnedWindows.Single(w=>w.Title=="Connect VOACAPL");
+            var path=picker.GetVisualDescendants().OfType<TextBox>().First(t=>t.IsEffectivelyVisible);
+            path.Text="Example";
+            path.Focus(NavigationMethod.Tab);
+            foreach(var theme in new[]{ThemeVariant.Dark,ThemeVariant.Light})
+            {
+                RequestedThemeVariant=theme;
+                await Task.Delay(200);
+                if(picker.ActualThemeVariant!=theme || picker.Background is not ISolidColorBrush bg ||
+                    bg.Color!=Color.Parse(theme==ThemeVariant.Dark?"#11262B":"#EEF3F0") ||
+                    path.Text!="Example" || !path.IsFocused)
+                    throw new InvalidOperationException("Theme switch disrupted model setup");
+            }
+            picker.Close();
+            await pendingPicker;
+        }
+        Click("Standard text");
+        await Task.Delay(200);
         void CheckPracticeFocus()
         {
             if(listeningDial==null || FocusManager?.GetFocusedElement()!=listeningDial ||
@@ -686,6 +735,12 @@ internal sealed partial class Widget : Window
             throw new InvalidOperationException("Border cell requires manual country");
         setupCountry.SelectedItem="United States";
         verified.IsChecked=true;
+        var confirmation=(TextBlock)verified.Content!;
+        await CheckSetupTheme(ThemeVariant.Dark,verified,confirmation,"confirmed-dark");
+        await CheckSetupTheme(ThemeVariant.Light,verified,confirmation,"confirmed-light");
+        if(setupGrid.Text!="FN02" || setupCountry.SelectedItem as string!="United States" ||
+            verified.IsChecked!=true || !submit.IsEnabled)
+            throw new InvalidOperationException("Theme switch changed setup choices");
         Click("Find my town or city");await Task.Delay(200);
         Click("Back to setup");
         if(setupGrid.Text!="FN02" || verified.IsChecked!=true)throw new InvalidOperationException("Cancelled search changed setup");
@@ -698,6 +753,11 @@ internal sealed partial class Widget : Window
         Button? Halifax()=>this.GetVisualDescendants().OfType<Button>()
             .FirstOrDefault(b=>Avalonia.Automation.AutomationProperties.GetName(b)=="Halifax, Nova Scotia, Canada, grid FN84");
         for(int i=0;i<100 && Halifax()==null;i++)await Task.Delay(100);
+        var result=Halifax()??throw new InvalidOperationException("Missing Halifax");
+        await CheckSetupTheme(ThemeVariant.Dark,result,(TextBlock)result.Content!,"town-dark");
+        await CheckSetupTheme(ThemeVariant.Light,result,(TextBlock)result.Content!,"town-light");
+        if(townQuery.Text!="Halifax" || Halifax()!=result || setupZone.SelectedItem as string!="UTC")
+            throw new InvalidOperationException("Theme switch lost town search or manual time zone");
         await Snap("town-search");
         (Halifax()??throw new InvalidOperationException("Missing Halifax")).RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
         await Snap("town-grid");

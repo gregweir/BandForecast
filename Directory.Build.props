@@ -2,7 +2,7 @@
   <PropertyGroup>
     <ExternalOnly>true</ExternalOnly>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>0.140.0</Version>
+    <Version>0.141.0</Version>
     <Product>BandForecast</Product>
     <Product Condition="Exists('$(MSBuildThisFileDirectory)Desktop/Tartanleaf.png')">RadioBook BandForecast</Product>
     <!-- Keep the Windows product version stable in Git and source ZIP builds. -->

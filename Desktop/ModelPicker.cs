@@ -230,6 +230,10 @@ internal sealed partial class Widget
         Update();
         page.Margin=new Thickness(16,14,24,14);
         dialog.Content=new ScrollViewer{Content=page,Background=Background};
-        return await dialog.ShowDialog<LocalInstallation?>(this);
+        // Setup shares its live brushes with this dialog. Keep the Fluent controls in sync.
+        void FollowSetupTheme(object? sender,EventArgs e)=>dialog.RequestedThemeVariant=ActualThemeVariant;
+        if(setupOpen)ActualThemeVariantChanged+=FollowSetupTheme;
+        try{return await dialog.ShowDialog<LocalInstallation?>(this);}
+        finally{ActualThemeVariantChanged-=FollowSetupTheme;}
     }
 }

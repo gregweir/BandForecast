@@ -24,6 +24,6 @@ Omit passwords, tokens, callsigns, real locations, private paths, logs, profiles
 
 ## Scope
 
-This guidance covers the **0.140.0 Windows preview**, including BandForecast’s handling of separate programs and optional services. For an issue confined to third-party software or a service, use that provider’s verified private reporting channel. If the boundary is unclear, describe the concern privately here first.
+This guidance covers the **0.141.0 Windows preview**, including BandForecast’s handling of separate programs and optional services. For an issue confined to third-party software or a service, use that provider’s verified private reporting channel. If the boundary is unclear, describe the concern privately here first.
 
 For ordinary bugs, confusing instructions or feature ideas, use the public issue forms with a fictional example. Predictions are experimental. A weak signal by itself is not a security incident.

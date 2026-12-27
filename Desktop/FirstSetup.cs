@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.Layout;
+using Avalonia.Media;
 using BandForecast.Core;
 
 namespace BandForecast;
@@ -13,6 +14,23 @@ internal sealed partial class Widget
 {
     private bool setupOpen;
     private Action? updateSetupClock;
+    private Border? setupBrand;
+    // Fluent updates its controls automatically. Keep our colours live on the same
+    // form so a theme change never replaces a focused field or an active town search.
+    private readonly Dictionary<(string Light,string Dark),SolidColorBrush> setupBrushes=new();
+    private IBrush ThemeBrush(string light,string dark)
+    {
+        if(!setupOpen)return Paint(Dark?dark:light);
+        if(!setupBrushes.TryGetValue((light,dark),out var brush))
+            setupBrushes[(light,dark)]=brush=new SolidColorBrush(Color.Parse("#"+(Dark?dark:light)));
+        return brush;
+    }
+    private void RefreshSetupTheme()
+    {
+        foreach(var (pair,brush) in setupBrushes)
+            brush.Color=Color.Parse("#"+(Dark?pair.Dark:pair.Light));
+        if(setupBrand!=null)setupBrand.Child=Brand(compact:prefs.LargerText);
+    }
     // Exploring the sample must neither save nor discard a partially completed form.
     private sealed record SetupDraft(string? Grid,Town? Town,string? Country,string? Zone,string ManualZone,
         LocalInstallation? PreviousModel,LocalInstallation? DraftModel);
@@ -32,7 +50,7 @@ internal sealed partial class Widget
     private void ShowSetup(bool restoreTextFocus=false)
     {
         Title="BandForecast — First listening setup";
-        Background=Paint(Dark?"11262B":"EEF3F0");
+        Background=ThemeBrush("EEF3F0","11262B");
         var page=Stack(7);
         var root=Stack(0);
         root.Children.Add(page);
@@ -40,8 +58,8 @@ internal sealed partial class Widget
         page.Margin=new Thickness(14,12,19,6);
         // Keep the final actions visible as hints wrap or the form scrolls.
         var actions=new WrapPanel{ItemSpacing=7,LineSpacing=5,Margin=new Thickness(14,6,14,10)};
-        var brand=Brand(compact:prefs.LargerText);
-        page.Children.Add(new Border{Height=3,Background=Paint(Dark?"DEB75B":"C59031")});
+        setupBrand=new Border{Child=Brand(compact:prefs.LargerText)};
+        page.Children.Add(new Border{Height=3,Background=ThemeBrush("C59031","DEB75B")});
         page.Children.Add(Text("Where are you listening?",21,Ink,true));
         page.Children.Add(Text("Find your town offline or enter a grid you know. No callsign needed.",13,Muted));
         var form=Stack(5);
@@ -202,7 +220,7 @@ internal sealed partial class Widget
             prefs=prefs with {LargerText=!prefs.LargerText};
             ShowSetup(restoreTextFocus:true);
         });
-        page.Children.Insert(0,Pair(brand,textSize));
+        page.Children.Insert(0,Pair(setupBrand,textSize));
         if(setupDraft is {} draft)
         {
             setupDraft=null;

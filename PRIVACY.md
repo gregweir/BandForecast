@@ -1,4 +1,4 @@
-# BandForecast 0.140.0 · Privacy on Windows
+# BandForecast 0.141.0 · Privacy on Windows
 
 Developed by **Greg Weir, VA1GW**, for **Tartanleaf**. Published by **Tartanleaf.com Inc.**
 
