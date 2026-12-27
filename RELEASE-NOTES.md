@@ -39,6 +39,8 @@ Right-click the Windows ZIP, choose **Extract All** and open **BandForecast.exe*
 
 ### Optional separate model
 
+**Before downloading VOACAPL** — We couldn’t verify the exact MinGW runtime version in the tested LogX_AI v1.2-beta12 copy, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
+
 VOACAPL is the program that calculates experimental predictions on your computer. The Windows guide was tested with **LogX_AI v1.2-beta12**. Choose **Get VOACAPL for Windows** and then **Download free ZIP from GitHub**. Your browser opens GitHub. Extract the ZIP to a permanent folder separate from BandForecast. You don’t need to open LogX_AI or run its installer.
 
 Return to BandForecast and select **Choose extracted folder**. If it cannot find the program, select the `concours\voacap\win64` folder inside the extracted copy. Continue at step 3 above.

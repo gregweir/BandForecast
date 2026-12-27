@@ -8,6 +8,8 @@ BandForecast is a free Windows desktop app for amateur radio listeners. Pick a d
 
 Read the [Windows preview notes](../RELEASE-NOTES.md) for the download names, checksums and setup instructions. Both BandForecast and the optional LogX_AI copy of VOACAPL are unsigned. If Windows blocks a file or you are unsure of its origin, stop and leave your protections on.
 
+**Before downloading VOACAPL** — We couldn’t verify the exact MinGW runtime version in the tested LogX_AI v1.2-beta12 copy, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
+
 Use **Explore sample** to try the controls with made-up conditions. For **experimental predictions**, connect a separate copy of VOACAPL. The model estimates typical conditions for the month. Recent reception reports and space weather are off in a new profile. After an upgrade, previously enabled feeds can reconnect automatically.
 
 ## Help and feedback
