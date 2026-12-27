@@ -3,27 +3,44 @@
 [![Pre-release: 0.141.0](badges/preview.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
 [![Windows 11 x64](badges/platform.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
 [![Licence: MIT](badges/licence.svg)](../LICENSE)
-[![Predictions: experimental](badges/predictions.svg)](../RELEASE-NOTES.md#optional-separate-model)
+[![Predictions: experimental](badges/predictions.svg)](#get-an-experimental-prediction)
 
-Developed by **Greg Weir, VA1GW**, for **Tartanleaf**. Published by **Tartanleaf.com Inc.**
+BandForecast is a free Windows app for amateur radio listeners. Pick a destination to see which frequency to try, which direction to aim your antenna and when to try again.
 
-BandForecast is a free Windows desktop app for amateur radio listeners. Pick a destination to see which band, frequency and direction to try now. The 24-hour planner helps you choose when to listen again.
+**[Download BandForecast 0.141.0 for Windows 11 x64](https://github.com/gregweir/BandForecast/releases/download/v0.141.0/BandForecast-0.141.0-win-x64.zip)** · [Setup and checksums](../RELEASE-NOTES.md)
 
-## Get started
+<p align="center">
+  <a href="screenshots/dashboard.png"><img src="screenshots/dashboard.png" width="39%" alt="Compact dashboard in light mode. The sample suggests listening for voices on 14.250 MHz using upper sideband."></a>
+  <a href="screenshots/planner.png"><img src="screenshots/planner.png" width="56%" alt="Dark 24-hour planner. Stars move from 20 metres in the afternoon to 40 metres in the evening."></a>
+</p>
 
-[Download BandForecast 0.141.0 for Windows](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0). Under **Assets**, choose **`BandForecast-0.141.0-win-x64.zip`**. See the [Windows preview notes](../RELEASE-NOTES.md) for checksums and setup instructions.
+*Maple Cove is fictional. Both screenshots use made-up conditions. Select either image to enlarge it.*
 
-Both BandForecast and the optional LogX_AI copy of VOACAPL are unsigned. If Windows blocks a file or you are unsure of its origin, stop and leave your protections on.
+## Try it first
 
-**Before downloading VOACAPL** — We couldn’t verify the exact MinGW runtime version in the tested LogX_AI v1.2-beta12 copy, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
+1. Right-click the downloaded ZIP, choose **Extract All** and open **BandForecast.exe** in the new folder. BandForecast is unsigned. If Windows blocks it or you are unsure of its origin, stop and leave your protections on.
+2. Choose **Explore sample** to practise without entering a location. The dashboard explains the suggested band and radio setting.
+3. Choose **24 hours** to compare bands. A star marks the first band to try each hour.
 
-Use **Explore sample** to try the controls with made-up conditions. For **experimental predictions**, connect a separate copy of VOACAPL. The model estimates typical conditions for the month. Recent reception reports and space weather are off in a new profile. After an upgrade, previously enabled feeds can reconnect automatically.
+## Get an experimental prediction
+
+VOACAPL runs on your computer and estimates how well signals might travel to you in a typical month. It’s a separate download. Find your town offline, confirm your country and time zone, then choose **Connect VOACAPL**.
+
+The optional VOACAPL download comes from LogX_AI v1.2-beta12 and is unsigned. We couldn’t verify its exact MinGW runtime version, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
+
+[Connect VOACAPL step by step](../WINDOWS-GUIDE.md#optional-separate-model). Recent reception reports and space weather are separate observations. Both are off by default. Updates keep your previous choices.
+
+## About
+
+Developed by **Greg Weir, VA1GW**, for [Tartanleaf](https://www.tartanleaf.com/). Published by **Tartanleaf.com Inc.**
+
+For more on why bands change with daylight, see Greg’s [*How Radio Works*](https://www.tartanleaf.com/radiobook/radiobook-how-radio-works/), part of the [RadioBook series](https://www.tartanleaf.com/radiobook/).
 
 ## Help and feedback
 
+- [Report a bug or suggest an improvement](../CONTRIBUTING.md)
 - [What stays on your computer and what online services receive](../PRIVACY.md)
 - [Report a security concern privately](../SECURITY.md)
-- For a bug, an accessibility problem or a suggestion, choose **Issues → New issue**. Keep personal details out of public posts.
 
 ## Build and licence
 
