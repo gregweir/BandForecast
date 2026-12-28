@@ -1,0 +1,54 @@
+Member,GCC 13.3 source,Terms,Source SHA256
+libgcc.a(_powisf2.o),libgcc/libgcc2.c,GPL-3.0-or-later WITH GCC-exception-3.1,97d364b0d74d6bf073eb3829ab12884ce243c68af8f7601d84baade12ee15599
+libgcc.a(_udivdi3.o),libgcc/libgcc2.c,GPL-3.0-or-later WITH GCC-exception-3.1,97d364b0d74d6bf073eb3829ab12884ce243c68af8f7601d84baade12ee15599
+libgcc.a(_udivmoddi4.o),libgcc/libgcc2.c,GPL-3.0-or-later WITH GCC-exception-3.1,97d364b0d74d6bf073eb3829ab12884ce243c68af8f7601d84baade12ee15599
+libgcc.a(divtf3.o),libgcc/soft-fp/divtf3.c,LGPL-2.1-or-later with additional linking permission,4b4c92cdb26d28d7c084dae7a8811f6579fb3acd8a45f28385a55830caa57d16
+libgcc.a(eqtf2.o),libgcc/soft-fp/eqtf2.c,LGPL-2.1-or-later with additional linking permission,373f8a7f41b84fef4cbe4a932cd2a94d734e80e6fb421b6a96a913092e62163f
+libgcc.a(getf2.o),libgcc/soft-fp/getf2.c,LGPL-2.1-or-later with additional linking permission,bc48a050e361add7a2d4d98af612e8716de586954cac49b575937c4bbbda6b5b
+libgcc.a(letf2.o),libgcc/soft-fp/letf2.c,LGPL-2.1-or-later with additional linking permission,c8153c1be8ed4c09b0e2b6d366482a603b6197e4125ad708dbe35acaab0e9ff9
+libgcc.a(multf3.o),libgcc/soft-fp/multf3.c,LGPL-2.1-or-later with additional linking permission,844b3e9141e55278efeaef5b9d9570497cc13264a5895e3f1fbee1666eea9008
+libgcc.a(sfp-exceptions.o),libgcc/config/i386/sfp-exceptions.c,GPL-3.0-or-later WITH GCC-exception-3.1,1618bca625a07b8bb14e5a6f4b6005af07c8ef0b28bb4df1eabed97a4e807d73
+libgcc.a(subtf3.o),libgcc/soft-fp/subtf3.c,LGPL-2.1-or-later with additional linking permission,2c77427bc17ed180c7425a405ef72767cd29b96bdc41de67a1b80c09cca9c320
+libgcc.a(unordtf2.o),libgcc/soft-fp/unordtf2.c,LGPL-2.1-or-later with additional linking permission,a8e428876507600662c280acc6901f9821d8fadaa3a9b5631b74d0f7e6bdb231
+libgcc_eh.a(unwind-dw2-fde-dip.o),libgcc/unwind-dw2-fde-dip.c,GPL-3.0-or-later WITH GCC-exception-3.1,0f6f9dc24e633d8ebc0ced776e8fba6d52435dc281d53e462a060a1dd3e71bb8
+libgcc_eh.a(unwind-dw2.o),libgcc/unwind-dw2.c,GPL-3.0-or-later WITH GCC-exception-3.1,72673ca52286a60eeb3119f6d6dcea1b706e076855954a0a47445a73992b98da
+libgfortran.a(args.o),libgfortran/intrinsics/args.c,GPL-3.0-or-later WITH GCC-exception-3.1,e9e99840153804f857d05aa12581f2df025c37f5752842a992415e4987140e2a
+libgfortran.a(async.o),libgfortran/io/async.c,GPL-3.0-or-later WITH GCC-exception-3.1,0a222a8bf7c52c2d727f8a27256233f7e2f173becb80cef21ded0d8958877b9b
+libgfortran.a(backtrace.o),libgfortran/runtime/backtrace.c,GPL-3.0-or-later WITH GCC-exception-3.1,cce721fd7d18e25600fe5eb901cabdd4b12cfbccb99f07b03e286de8131fccf0
+libgfortran.a(close.o),libgfortran/io/close.c,GPL-3.0-or-later WITH GCC-exception-3.1,6ae2ca90673f2a3f9d4682c78eb5ff6c00012a7f3b9e754ab940b2138348417d
+libgfortran.a(compile_options.o),libgfortran/runtime/compile_options.c,GPL-3.0-or-later WITH GCC-exception-3.1,9bcf43fbe1da4bcfac54fbf86b595d41ba7cc0d1174b65ca42cdfa24d4a3f5f7
+libgfortran.a(dwarf.o),libbacktrace/dwarf.c,BSD-3-Clause,b75323dc5453e2bcc9517aca7eba1285bf511103c984048597e89d589d2449ee
+libgfortran.a(elf.o),libbacktrace/elf.c,BSD-3-Clause,bbcb7ad5ef577d89a89c3d8d166a369fa016d5d1f22a1837eaf6c7db15c2109b
+libgfortran.a(environ.o),libgfortran/runtime/environ.c,GPL-3.0-or-later WITH GCC-exception-3.1,e8998bc82809f2418fcd56ed433366cacc064c912fd23bde968535620c5d61bf
+libgfortran.a(error.o),libgfortran/runtime/error.c,GPL-3.0-or-later WITH GCC-exception-3.1,4b4c81049bf356d46738f2d49c68c9f54edc4cee012d4c512e65aff4470ed1c0
+libgfortran.a(exit.o),libgfortran/intrinsics/exit.c,GPL-3.0-or-later WITH GCC-exception-3.1,95e8c8e22671b6b90d4bdee8f44f3cd06dd583359c2b016f4a2574e4645e984f
+libgfortran.a(fbuf.o),libgfortran/io/fbuf.c,GPL-3.0-or-later WITH GCC-exception-3.1,0ea541b76124b7d9ce8c52d22f623e263ad6d8212965816dfa3498712a8f9bcb
+libgfortran.a(file_pos.o),libgfortran/io/file_pos.c,GPL-3.0-or-later WITH GCC-exception-3.1,a5a5b977187310072e73a9c2cee60f7e5db68522b5f532e633c1439d74ecc543
+libgfortran.a(fileline.o),libbacktrace/fileline.c,BSD-3-Clause,69b0db044f74fa0e52c5dc35021665d107ad733b7d507ca3e089b355d40b2ae5
+libgfortran.a(format.o),libgfortran/io/format.c,GPL-3.0-or-later WITH GCC-exception-3.1,f9a688a22855edde8193ac4babe0b5236bc33c72f597bca6be1bf3acbb134b5e
+libgfortran.a(fpu.o),libgfortran/runtime/fpu.c,GPL-3.0-or-later WITH GCC-exception-3.1,1ce9e3ee6be49bf162e607466a55a45b31fcbca53961d491023bff14f2d5bd56
+libgfortran.a(inquire.o),libgfortran/io/inquire.c,GPL-3.0-or-later WITH GCC-exception-3.1,b7d64b473ebf2951a70857874e2da5a4981cf2703e10e8c2a53a9526986901d7
+libgfortran.a(list_read.o),libgfortran/io/list_read.c,GPL-3.0-or-later WITH GCC-exception-3.1,604618b5cbba72432a3feedb865637e1e1beffc63fd2300dcbce65055bfca014
+libgfortran.a(lock.o),libgfortran/io/lock.c,GPL-3.0-or-later WITH GCC-exception-3.1,d0e116e66a0497bbe0e29b7d31a998cd468790440cd161634d78fc8c192f2ef6
+libgfortran.a(lt1-backtrace.o),libbacktrace/backtrace.c,BSD-3-Clause,5d43f9cacb1a64c3df58069583509bdd9d836c786f7dd81c57cf57bb44df4b2c
+libgfortran.a(main.o),libgfortran/runtime/main.c,GPL-3.0-or-later WITH GCC-exception-3.1,a5f71cf8de2697bb6a6512fbcd059d69a8fcedcdbcf9f6371d82f17705e4f5fe
+libgfortran.a(memory.o),libgfortran/runtime/memory.c,GPL-3.0-or-later WITH GCC-exception-3.1,e6211a1c76f1c4179104835795096f0cc2f5dc6fa792984bbfda2631d003a422
+libgfortran.a(mmap.o),libbacktrace/mmap.c,BSD-3-Clause,bbaca4b890d675f7a2bfcdaf15c73224b8079cc02b60830ca2ebaf4a248383e5
+libgfortran.a(mmapio.o),libbacktrace/mmapio.c,BSD-3-Clause,56f808b4368bd0578bc3dddd656bfa287ffd9b93361dd60b5ebec5c70099b797
+libgfortran.a(open.o),libgfortran/io/open.c,GPL-3.0-or-later WITH GCC-exception-3.1,f36268fb8c000d666f0b20aeec9949ee905611183579914656d2b468b0e66224
+libgfortran.a(pause.o),libgfortran/runtime/pause.c,GPL-3.0-or-later WITH GCC-exception-3.1,ae99650187e3bdcbe8008703b161e287565bb38335d9e925132580a3966cb64b
+libgfortran.a(posix.o),libbacktrace/posix.c,BSD-3-Clause,b89c06e475b6bb24e9d5c8cdcd5bb065a68df2f6924dc5b5ce5419cde2d7c9e8
+libgfortran.a(read.o),libgfortran/io/read.c,GPL-3.0-or-later WITH GCC-exception-3.1,5af9429f7e3c7f6c9c1db7873a15e2d4070cd8d8432bf7ab342a1e93adb05ae2
+libgfortran.a(simple.o),libbacktrace/simple.c,BSD-3-Clause,73c5bda019e33721f21bfc0b96304c4bb1dc080134e1796162b46faa1605d875
+libgfortran.a(size_from_kind.o),libgfortran/io/size_from_kind.c,GPL-3.0-or-later WITH GCC-exception-3.1,ccd84bb6d82ca966415127fa52a4eeed88027f40ffc3b9a1c31539ad0e3be3d8
+libgfortran.a(sort.o),libbacktrace/sort.c,BSD-3-Clause,78d42cd369a75798a9fa772629b91965db9bbf9134608e5461cead117bbdbbde
+libgfortran.a(state.o),libbacktrace/state.c,BSD-3-Clause,992ab3192f6f3106fdea6b62fd0cf3c5f8c5a76f239fa1a72117faea4e968b58
+libgfortran.a(stop.o),libgfortran/runtime/stop.c,GPL-3.0-or-later WITH GCC-exception-3.1,503fa577cf743338b8a0ac5e446b036d59aad9ceba2ce0eaab5a5cbb9bfa9c97
+libgfortran.a(string.o),libgfortran/runtime/string.c,GPL-3.0-or-later WITH GCC-exception-3.1,d9fbb8ba84011491af110e3de3b4b686027584c8627285dd8060f90d30f0999c
+libgfortran.a(string_intrinsics.o),libgfortran/intrinsics/string_intrinsics.c,GPL-3.0-or-later WITH GCC-exception-3.1,2a0de2ea75dad6105b1f65478da4800aa89a8f7266e55f6ecc167d0a6388877c
+libgfortran.a(system.o),libgfortran/intrinsics/system.c,GPL-3.0-or-later WITH GCC-exception-3.1,33832c4f461a2a9a8c005544ce79fb7db910cd3237883f2555d62ee1f31c7a52
+libgfortran.a(transfer.o),libgfortran/io/transfer.c,GPL-3.0-or-later WITH GCC-exception-3.1,58a77d378e219f462f2013ce71c1675485a2695551d802910523c3c1ce3abfe3
+libgfortran.a(unit.o),libgfortran/io/unit.c,GPL-3.0-or-later WITH GCC-exception-3.1,78a5fa2834e73c1a9914857ce80f7f11c11bdbec091a9e2c689e18fecec86dff
+libgfortran.a(unix.o),libgfortran/io/unix.c,GPL-3.0-or-later WITH GCC-exception-3.1,999063034b1dab1290c3f3ea2d9ae1bc81c0b1e8c82cedbb33ac120b14555e45
+libgfortran.a(unlink.o),libgfortran/intrinsics/unlink.c,GPL-3.0-or-later WITH GCC-exception-3.1,d2ba5034b08285ce156732c9a34a97e91956e8c257581af19e34e2fac5e3ef85
+libgfortran.a(write.o),libgfortran/io/write.c,GPL-3.0-or-later WITH GCC-exception-3.1,df31cbdc1f7d9a01f2d4885e6b1b210fccbc0fee483d710f5fd0e50b66e92135

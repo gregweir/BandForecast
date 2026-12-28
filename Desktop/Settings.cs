@@ -175,7 +175,11 @@ internal sealed partial class Widget
         if(LocalInstallation.Supported)
         {
             TitleRow("Experimental predictions");
-            ModelChoice(form,chosenModel,value=>chosenModel=value);
+            if(NtiaTables.Enabled)
+                form.Children.Add(PredictionDataControl(()=>{}));
+            else if(Voacap.Included)
+                form.Children.Add(Text(Bundled?"VOACAPL is included. Predictions run on this computer.":RestoreEngine));
+            else ModelChoice(form,chosenModel,value=>chosenModel=value);
         }
         TitleRow("NOAA space weather");
         var online=new CheckBox{Content=Text("Show NOAA updates on the dashboard"),IsChecked=prefs.Noaa};

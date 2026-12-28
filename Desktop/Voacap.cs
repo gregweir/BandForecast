@@ -9,22 +9,35 @@ using Geo = BandForecast.Core.Point;
 namespace BandForecast;
 
 // Use only a verified private bundle or an explicitly selected local installation.
-internal sealed class Voacap(string root) : IMonthlyModel
+internal sealed class Voacap(string root,string? tableDirectory) : IMonthlyModel
 {
     private readonly LocalInstallation? installed;
+    internal Voacap(string root):this(root,null) {}
     internal Voacap(LocalInstallation installation):this(installation.DataPath)
     {
         installation.CheckPaths();
         installed=installation;
     }
     private static readonly CultureInfo Inv=CultureInfo.InvariantCulture;
+#if INCLUDED_MODEL && (EXTERNAL_ONLY || PRACTICE_ONLY || !SHARED_MODEL_RUNTIME)
+#error The included model requires the reviewed shared runtime and a prediction build.
+#endif
+    internal static bool Included =>
+#if INCLUDED_MODEL
+        true;
+#else
+        false;
+#endif
     private const string Manifest="84fc79b3379601dc69f66f550bc53c3e7712f8585f84385907ceabba839b4481";
 #if SHARED_MODEL_RUNTIME
     // Private evaluation only. Pin the engine, but permit a compatible LGPL DLL replacement.
     private const string Windows="e24bb2ce543e7fd61c41761d3e02bd2e1cb454f9dd34064592f4b3ba6193c99d";
-    private const string Linux="645ad4c3ba34497c50dd93b22b29f00cff385341758c6729cc18fd9260fb3ede";
 #else
     private const string Windows="258e30e7e0de36080694d3bd61be5caf25c54c160c1989bfeeacf2dc38b8f7ea";
+#endif
+#if SHARED_MODEL_RUNTIME && !LINUX_STATIC_FORTRAN
+    private const string Linux="645ad4c3ba34497c50dd93b22b29f00cff385341758c6729cc18fd9260fb3ede";
+#else
     private const string Linux="423c39cd5f716e2513eed704dc80efad1d754bfd582553240344d3d6df9a12b3";
 #endif
     public static bool PracticeOnly =>
@@ -42,6 +55,13 @@ internal sealed class Voacap(string root) : IMonthlyModel
     private string Binary => installed?.ProgramPath??Path.GetFullPath(Path.Combine(root,LocalInstallation.FileName));
     private IEnumerable<(string Name,string Hash)> BundleFiles()
     {
+        // Only the scientific tables come from the included data folder.
+        if(Included)
+        {
+            foreach(var item in LocalInstallation.Files)
+                if(item.Name.StartsWith("coeffs/",StringComparison.Ordinal))yield return item;
+            yield break;
+        }
         var list=Path.Combine(root,"manifest.json");
         Verify(list,Manifest);
         using var manifest=JsonDocument.Parse(File.ReadAllBytes(list));
@@ -138,7 +158,7 @@ internal sealed class Voacap(string root) : IMonthlyModel
                 token.ThrowIfCancellationRequested();
                 string dest=Local("data/"+name);
                 Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-                var source=Path.Combine(installed?.DataPath??Path.Combine(root,"data"),name);
+                var source=Path.Combine(installed?.DataPath??tableDirectory??Path.Combine(root,"data"),name);
                 if(installed!=null && new FileInfo(source).Length>1_000_000)
                     throw new InvalidDataException("Unexpected data size.");
                 File.Copy(source,dest);
@@ -150,6 +170,16 @@ internal sealed class Voacap(string root) : IMonthlyModel
                     "database/north_pole.txt"=>"3DBF69B88C9FE083ED4FFDE1E921D39A54B8C411BAAB2933D58179AA9B463E4B",
                     _=>null
                 });
+            }
+            if(Included && installed==null)
+            {
+                // VOACAPL 16.1207W reads just these fields. Keep correspondence and
+                // explanatory material from the upstream examples out of the bundle.
+                Directory.CreateDirectory(Local("data/antennas/default"));
+                Directory.CreateDirectory(Local("data/database"));
+                File.WriteAllText(Local("data/antennas/default/isotrope"),"BandForecast reference antenna\n2\n0.0\n0\n",Encoding.ASCII);
+                File.WriteAllText(Local("data/database/north_pole.txt"),"79.500 -69.000\n",Encoding.ASCII);
+                File.WriteAllText(Local("data/database/version.w32"),"        16.1207W\n",Encoding.ASCII);
             }
             if(receive?.Active==true)
                 File.WriteAllText(Local("data/antennas/default/bw.14"),Table(receive,token),Encoding.ASCII);

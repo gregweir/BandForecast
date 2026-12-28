@@ -105,7 +105,8 @@ internal sealed partial class Widget : Window
         AddHandler(PointerPressedEvent,(_,_)=>CancelSavedListening(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         AddHandler(PointerWheelChangedEvent,(_,_)=>CancelSavedListening(),Avalonia.Interactivity.RoutingStrategies.Tunnel,true);
         store=storage;placement=adapter;forecast=provider;prefs=store.Read();
-        if(LocalInstallation.Supported)installation=store.ReadModel();
+        if(NtiaTables.Enabled && EnginePresent)tablesReady=NtiaTables.Ready(store.TableDirectory);
+        if(LocalInstallation.Supported && !Voacap.Included)installation=store.ReadModel();
         prefs=prefs.CheckFt8Consent();
         if(!HasModel)prefs=prefs with {Experimental=false};
         setupOpen=prefs.NeedsSetup;
@@ -684,7 +685,7 @@ internal sealed partial class Widget : Window
         var setupHeading=this.GetVisualDescendants().OfType<TextBlock>().Single(t=>t.Text=="Where are you listening?");
         await CheckSetupTheme(ThemeVariant.Dark,largeButton,setupHeading,"large-setup-dark");
         await CheckSetupTheme(ThemeVariant.Light,largeButton,setupHeading,"large-setup-light");
-        if(LocalInstallation.Supported && !Bundled)
+        if(LocalInstallation.Supported && !Voacap.Included && !Bundled)
         {
             var pendingPicker=ChooseInstallation(null);
             await Task.Delay(250);
@@ -3084,6 +3085,12 @@ internal sealed partial class Widget : Window
             var labels=about.GetVisualDescendants().OfType<TextBlock>().Select(t=>t.Text).ToArray();
             var version=typeof(Widget).Assembly.GetName().Version!.ToString(3);
             var close=about.GetVisualDescendants().OfType<Button>().Single(b=>b.Content as string=="Close");
+            foreach(var caption in new[]{"Learn more in RadioBook","Check for a new version"})
+            {
+                var link=about.GetVisualDescendants().OfType<Button>().Single(b=>b.Content as string==caption);
+                if(!link.IsTabStop || !link.IsEnabled || string.IsNullOrEmpty(Avalonia.Automation.AutomationProperties.GetHelpText(link)))
+                    throw new InvalidOperationException("Inaccessible About link: "+caption);
+            }
             if(!labels.Contains("Greg Weir, VA1GW") || !labels.Contains("Tartanleaf.com Inc.") ||
                 !labels.Contains("MIT licence") || !labels.Contains($"Version {version}  •  Experimental predictions") ||
                 !close.IsCancel || !close.IsEffectivelyVisible || about.ActualThemeVariant!=ActualThemeVariant)

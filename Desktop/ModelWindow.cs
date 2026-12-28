@@ -11,11 +11,13 @@ namespace BandForecast;
 internal sealed partial class Widget
 {
     private static string EngineRoot => Path.Combine(AppContext.BaseDirectory,"model");
-    private static readonly bool Bundled=!Voacap.PracticeOnly && !Voacap.ExternalOnly &&
+    private static readonly bool EnginePresent=!Voacap.PracticeOnly && !Voacap.ExternalOnly &&
         File.Exists(Path.Combine(EngineRoot,LocalInstallation.FileName));
+    private bool tablesReady;
+    private bool Bundled=>EnginePresent && (!NtiaTables.Enabled || tablesReady);
     private LocalInstallation? installation;
     private bool HasModel=>installation!=null || Bundled;
-    private Voacap Model()=>installation is {} selected?new Voacap(selected):new Voacap(EngineRoot);
+    private Voacap Model()=>installation is {} selected?new Voacap(selected):new Voacap(EngineRoot,NtiaTables.Enabled?store.TableDirectory:null);
     private static string PracticeMessage=>LocalInstallation.Supported
         ?"Sample only. These conditions are made up.":"Practice only. This build uses made-up conditions.";
     private async Task OpenExperiment(bool smoke=false)

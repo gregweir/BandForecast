@@ -125,6 +125,7 @@ internal sealed class App : Application
             var store=access || history || live || desktop.Args?.Any(a=>a is "--usability-test" or "--layout-check")==true ? ProfileStore.ForUsabilityTest()
                 : smoke ? new ProfileStore(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString()))
                 : Voacap.PracticeOnly ? new ProfileStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BandForecast-Practice"))
+                : Voacap.Included ? new ProfileStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BandForecast-Preview"))
                 : Voacap.ExternalOnly ? new ProfileStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BandForecast-Local"))
                 : ProfileStore.Open(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tartanleaf"));
             IPlacement placement = OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") != null

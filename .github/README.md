@@ -1,47 +1,52 @@
 # BandForecast
 
-[![Pre-release: 0.141.0](badges/preview.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
-[![Windows 11 x64](badges/platform.svg)](https://github.com/gregweir/BandForecast/releases/tag/v0.141.0)
-[![Licence: MIT](badges/licence.svg)](../LICENSE)
-[![Predictions: experimental](badges/predictions.svg)](#get-an-experimental-prediction)
+[![Pre-release 0.144.0](badges/preview.svg)](../RELEASE-NOTES.md)
+[![Windows 11 x64](badges/platform.svg)](../START-HERE.txt)
+[![Linux x64](badges/linux.svg)](../Tools/linux/START-HERE.txt)
+[![MIT licence](badges/licence.svg)](../LICENSE)
+[![Experimental predictions](badges/predictions.svg)](#get-an-experimental-prediction)
 
-BandForecast is a free Windows app for amateur radio listeners. Pick a destination to see which frequency to try, which direction to aim your antenna and when to try again.
-
-**[Download BandForecast 0.141.0 for Windows 11 x64](https://github.com/gregweir/BandForecast/releases/download/v0.141.0/BandForecast-0.141.0-win-x64.zip)** · [Setup and checksums](../RELEASE-NOTES.md)
+**What can I listen to now?** Pick a destination. BandForecast suggests a band, a frequency and a listening mode, shows the direction from your station and explains when to try again. It’s free, with no account or radio connection required.
 
 <p align="center">
-  <a href="screenshots/dashboard.png"><img src="screenshots/dashboard.png" width="39%" alt="Compact dashboard in light mode. The sample suggests listening for voices on 14.250 MHz using upper sideband."></a>
-  <a href="screenshots/planner.png"><img src="screenshots/planner.png" width="56%" alt="Dark 24-hour planner. Stars move from 20 metres in the afternoon to 40 metres in the evening."></a>
+  <a href="screenshots/dashboard.png"><img src="screenshots/dashboard.png" width="39%" alt="Sample dashboard suggesting 14.250 MHz upper sideband for voice."></a>
+  <a href="screenshots/planner.png"><img src="screenshots/planner.png" width="56%" alt="Sample 24-hour planner with stars moving from 20 metres in the afternoon to 40 metres in the evening."></a>
 </p>
 
-*Maple Cove is fictional. Both screenshots use made-up conditions. Select either image to enlarge it.*
+*Earlier preview with the fictional station at Maple Cove. Both screenshots show made-up conditions. Select either image to enlarge it.*
 
-## Try it first
+## Open the app
 
-1. Right-click the downloaded ZIP, choose **Extract All** and open **BandForecast.exe** in the new folder. BandForecast is unsigned. If Windows blocks it or you are unsure of its origin, stop and leave your protections on.
-2. Choose **Explore sample** to practise without entering a location. The dashboard explains the suggested band and radio setting.
-3. Choose **24 hours** to compare bands. A star marks the first band to try each hour.
+Find **0.144.0** on the [releases page](https://github.com/gregweir/BandForecast/releases). Under **Assets**, choose the file for your computer. The source files are for developers.
+
+| Computer | File | First launch |
+| --- | --- | --- |
+| [Windows 11 x64](../START-HERE.txt) | `BandForecast-0.144.0-win-x64.zip` | Choose **Extract All**. Open **BandForecast.exe** in the new folder. |
+| [Linux x64](../Tools/linux/START-HERE.txt) | `BandForecast-0.144.0-linux-x64.tar.gz` | Extract the whole archive. Open a terminal in the folder containing BandForecast and run `./BandForecast`. |
+
+Use your regular account. Keep the extracted files together. The Windows app is unsigned and may trigger a warning. If Windows blocks it or you’re unsure of its origin, stop and leave protections on. Linux testing covered Ubuntu 24.04 x64, including an X11 desktop.
+
+**Try it offline** with **Explore sample**. No location is needed. Choose **24 hours** to see how the planner works. A star marks the first band to try each hour. Even the best option can be quiet.
 
 ## Get an experimental prediction
 
-VOACAPL runs on your computer and estimates how well signals might travel to you in a typical month. It’s a separate download. Find your town offline, confirm your country and time zone, then choose **Connect VOACAPL**.
+1. Choose **Find my town or city** or enter your Maidenhead grid, a short code for your area. Check the country and time zone, then select **My country and local time are correct**.
+2. Choose **Get prediction data**. The VOACAPL engine is included. It needs 13 tables to estimate how signals travel between you and your destination. You can skip this step and return through **Settings**.
+3. Choose **Read NTIA terms**. If you accept, select **Agree and download**. The one-time download is about 4.5 MB. NTIA sees your IP address. Your station details stay on your computer.
+4. Choose **Show my prediction**. If you used Settings, choose **Save on device**, then **Use predictions** if Sample is still showing. Once the tables are saved, predictions work offline.
 
-The optional VOACAPL download comes from LogX_AI v1.2-beta12 and is unsigned. We couldn’t verify its exact MinGW runtime version, so we can’t tell whether [CVE-2018-1000101](https://nvd.nist.gov/vuln/detail/CVE-2018-1000101) applies. If you’re unsure, choose **Explore sample** instead.
+**Listen now** gives the dial setting. For example, **14.250 MHz USB** means tune to 14.250 MHz and select upper sideband for voice. If you hear nothing, check **Try again** or select a later hour.
 
-[Connect VOACAPL step by step](../WINDOWS-GUIDE.md#optional-separate-model). Recent reception reports and space weather are separate observations. Both are off by default. Updates keep your previous choices.
+Predictions describe typical conditions for the month. Optional FT8 and Reverse Beacon Network reports show what other receivers heard recently. A missing report doesn’t mean a band is closed. NOAA space weather gives separate context. Check the observation times. BandForecast never tunes or transmits, and a listening suggestion does not give you permission to transmit.
 
-## About
+## Moving from 0.141.0
 
-Developed by **Greg Weir, VA1GW**, for [Tartanleaf](https://www.tartanleaf.com/). Published by **Tartanleaf.com Inc.**
+Extract into a new folder. This preview has separate settings, so enter your preferences again. It leaves the old installation and any separate VOACAPL or LogX_AI files alone. To go back, close BandForecast and reopen the old copy.
 
-For more on why bands change with daylight, see Greg’s [*How Radio Works*](https://www.tartanleaf.com/radiobook/radiobook-how-radio-works/), part of the [RadioBook series](https://www.tartanleaf.com/radiobook/).
+[Release notes and checksums](../RELEASE-NOTES.md) · [Privacy and removal](../PRIVACY.md) · [Report a bug](../CONTRIBUTING.md) · [Report a security concern privately](../SECURITY.md)
 
-## Help and feedback
+## Project
 
-- [Report a bug or suggest an improvement](../CONTRIBUTING.md)
-- [What stays on your computer and what online services receive](../PRIVACY.md)
-- [Report a security concern privately](../SECURITY.md)
+Developed by **Greg Weir, VA1GW**, for [Tartanleaf](https://www.tartanleaf.com/bandforecast/). Published by **Tartanleaf.com Inc.** Learn more in [RadioBook](https://www.tartanleaf.com/radiobook/) and [*How Radio Works*](https://www.tartanleaf.com/radiobook/radiobook-how-radio-works/).
 
-## Build and licence
-
-See the [build guide](../BUILD.md) for the Windows x64 source build. The original BandForecast code is available under the [MIT licence](../LICENSE). [Branding and third-party terms](../LICENSING.md) are separate.
+[Build for Windows](../BUILD.md) · [Build for Linux](../Tools/linux/BUILD.md) · [MIT licence](../LICENSE) · [Branding and third-party terms](../LICENSING.md) · [Linux runtime notices](../Tools/linux/LICENSING.md)

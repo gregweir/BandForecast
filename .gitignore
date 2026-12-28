@@ -6,6 +6,8 @@
 TestResults/
 __pycache__/
 *.zip
+!/Model/runtime/quadmath-source.zip
+*.tar.gz
 *.log
 
 # Local development
@@ -21,6 +23,9 @@ profile-v1.json
 local-voacapl.json
 rbn-delay.json
 swpc/
+ntia-080121*/
+itshfbc_*
+BandForecast-Preview/
 
 # Separately installed model and optional branding
 /voacapl/

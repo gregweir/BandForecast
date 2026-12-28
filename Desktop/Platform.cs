@@ -104,6 +104,7 @@ internal sealed class ProfileStore(string root)
         }
         return store;
     }
+    internal string TableDirectory => Path.Combine(root,"ntia-080121");
     public string WeatherDirectory => Path.Combine(root,"swpc");
     public FileStream AcquireRbn()
     {

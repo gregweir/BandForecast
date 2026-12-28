@@ -1,0 +1,5 @@
+# Preserve the exact source, notice and manifest bytes used by the build checks.
+* -text
+*.zip binary
+*.gz binary
+*.png binary

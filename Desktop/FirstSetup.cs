@@ -232,7 +232,11 @@ internal sealed partial class Widget
             zone.SelectedItem=draft.Zone;
             confirm.IsChecked=false;
         }
-        if(!Bundled || installation!=null)
+        if(NtiaTables.Enabled)
+            page.Children.Insert(4,PredictionDataControl(()=>{engine=Bundled;Refresh();}));
+        else if(Voacap.Included)
+            page.Children.Insert(4,Text(Bundled?"VOACAPL is included. Predictions run offline.":RestoreEngine+" You can still explore the sample.",13,Muted));
+        else if(!Bundled || installation!=null)
         {
             var options=Stack(4);
             ModelChoice(options,chosenModel,value=>{

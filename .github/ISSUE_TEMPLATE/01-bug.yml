@@ -11,9 +11,9 @@ body:
   - type: input
     id: environment
     attributes:
-      label: "Which BandForecast and Windows versions are you using?"
-      description: "Find the app version in More tools > About or Settings > About. If it will not open, check the ZIP name."
-      placeholder: "For example, 0.141.0 on Windows 11. If unsure, say so."
+      label: "Which BandForecast and operating system versions are you using?"
+      description: "Find the app version in More tools > About or Settings > About. If it will not open, check the archive name."
+      placeholder: "For example, 0.144.0 on Windows 11 or Ubuntu 24.04. If unsure, say so."
     validations:
       required: true
   - type: dropdown
@@ -21,7 +21,7 @@ body:
     attributes:
       label: "What were you using?"
       options:
-        - "Setup or connecting VOACAPL"
+        - "Setup or getting prediction data"
         - "Sample (practice)"
         - "Predictions (experimental)"
         - "Reception reports, weather or alerts"

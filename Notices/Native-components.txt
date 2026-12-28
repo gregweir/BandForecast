@@ -142,7 +142,7 @@ Copyright notice:
   jloup@gzip.org          madler@alumni.caltech.edu
 
 ========================================================================
-SkiaSharp f568ac94dd768ef9a2f593537cfde2dd0d348ef5 / Skia 7dbfc07dd33181f84e0958afb7ee805c6c769f0b
+Supplemental notices retained from SkiaSharp / Skia 7dbfc07dd33181f84e0958afb7ee805c6c769f0b
 ========================================================================
 
 Skia
@@ -743,7 +743,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-HarfBuzzSharp 2888c737ad016d584c74525e2d35db5097ea8576 / HarfBuzz 2b3631a866b3077d9d675caa4ec9010b342b5a7c
+Supplemental notices retained from HarfBuzzSharp / HarfBuzz 2b3631a866b3077d9d675caa4ec9010b342b5a7c
 ========================================================================
 
 HarfBuzz

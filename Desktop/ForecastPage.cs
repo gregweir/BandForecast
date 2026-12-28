@@ -115,7 +115,9 @@ internal sealed partial class Widget
         detail.Children.Add(Text(Range(ExperimentalPlan.Bands[row]),14,Accent,true));
         detail.Children.Add(Text("This is the band range. Check Band rules for your transmit privileges.",13,Muted));
         detail.Children.Add(Text($"VOACAPL 0.7.7   •   {utc:dd MMM yyyy HH:mm} UTC",14,Accent,true));
-#if SHARED_MODEL_RUNTIME
+#if LINUX_STATIC_FORTRAN
+        detail.Children.Add(Text("GNU runtime and other licences are listed in LICENSING.md and model/GNU-supplement.txt.",12,Muted));
+#elif SHARED_MODEL_RUNTIME
         detail.Children.Add(Text(OperatingSystem.IsWindows()
             ? "GNU libquadmath © Free Software Foundation and contributors. LGPL 2.1 terms and source in model/COPYING.LIB and model/quadmath-source.zip."
             : "GNU C Library © Free Software Foundation and contributors. See model/LGPL-2.1 and the system library notices.",12,Muted));

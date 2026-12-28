@@ -9,7 +9,15 @@ namespace BandForecast;
 
 internal sealed partial class Widget
 {
-    private static string SampleMessage=>LocalInstallation.Supported
+    private static string RestoreEngine=>OperatingSystem.IsLinux()
+        ? "Extract the entire BandForecast .tar.gz into a new folder, then start ./BandForecast there."
+        : "Extract the complete BandForecast ZIP to restore predictions.";
+
+    private static string SampleMessage=>NtiaTables.Enabled && EnginePresent
+        ?"Sample only. Get prediction data in Settings to use experimental predictions."
+        :NtiaTables.Enabled || Voacap.Included
+        ?"Sample only. "+RestoreEngine
+        :LocalInstallation.Supported
         ?"Sample only. Made-up conditions. Connect VOACAPL in Settings for experimental predictions."
         :PracticeMessage;
 

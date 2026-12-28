@@ -30,7 +30,7 @@ internal sealed partial class Widget
         {
             Title="About BandForecast",RequestedThemeVariant=ActualThemeVariant,Background=Background,
             WindowStartupLocation=WindowStartupLocation.CenterOwner,ShowInTaskbar=false,
-            Width=440,Height=prefs.LargerText?470:390,MinWidth=310,MinHeight=240
+            Width=440,Height=prefs.LargerText?595:500,MinWidth=310,MinHeight=240
         };
         var panel=Stack(12);
         panel.Children.Add(Text("BandForecast",24,Ink,true));
@@ -45,6 +45,23 @@ internal sealed partial class Widget
         Row("Publisher","Tartanleaf.com Inc.");
         Row("Licence","MIT licence");
         panel.Children.Add(Card(credits));
+        var help=Text("Links open in your browser. Compare the release number with the version above.",13,Muted);
+        AutomationProperties.SetLiveSetting(help,AutomationLiveSetting.Polite);
+        void Link(string label,string url)
+        {
+            var link=Hint(Btn(label,()=>{}),$"Open {url} in your browser.");
+            link.HorizontalAlignment=HorizontalAlignment.Stretch;
+            AutomationProperties.SetHelpText(link,$"Opens {new Uri(url).Host} in your browser.");
+            link.Click+=async (_,_)=>{
+                try { if(await dialog.Launcher.LaunchUriAsync(new Uri(url)))return; }
+                catch(Exception) { /* A desktop browser may be unavailable. */ }
+                help.Text=$"Couldn’t open the browser. Visit {url}";
+            };
+            panel.Children.Add(link);
+        }
+        Link("Learn more in RadioBook","https://www.tartanleaf.com/radiobook/");
+        Link("Check for a new version","https://github.com/gregweir/BandForecast/releases");
+        panel.Children.Add(help);
         panel.Children.Add(Text("Developed for Tartanleaf. The MIT licence covers the original BandForecast code. Branding and third-party materials have separate terms."));
         panel.Children.Add(Text("See LICENSE, LICENSING.md and the Notices folder beside the app.",13,Muted));
 

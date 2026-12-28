@@ -1,11 +1,13 @@
 # BandForecast 0.141.0 Windows guide
 
-[Download and open BandForecast](RELEASE-NOTES.md) to get started.
+This guide applies only to the older 0.141.0 release. For the current preview see [Windows first steps](START-HERE.txt) or [Linux first steps](Tools/linux/START-HERE.txt).
+
+[Download and open BandForecast](https://github.com/gregweir/BandForecast/blob/v0.141.0/RELEASE-NOTES.md) to get started.
 
 ## Choose your download
 
 - **For listeners**, choose `BandForecast-0.141.0-win-x64.zip` (52.6 MB). Includes the .NET runtime. No administrator access, account, subscription or radio-control software required.
-- **For developers**, choose `BandForecast-0.141.0-source.zip` (4.0 MB). See the [build guide](BUILD.md) for the .NET 10.0.405 build and tests. This preview covers Windows x64 only.
+- **For developers**, choose `BandForecast-0.141.0-source.zip` (4.0 MB). See the [build guide](https://github.com/gregweir/BandForecast/blob/v0.141.0/BUILD.md) for the .NET 10.0.405 build and tests. This preview covers Windows x64 only.
 
 Look for these exact filenames under **Assets**. GitHub also lists automatic **Source code** archives. Those are repository snapshots. The checksums below apply only to the two named ZIPs.
 
@@ -50,7 +52,7 @@ The experimental planner covers **10, 12, 15, 17, 20, 40 and 80 metres**. Use **
 
 ## Privacy, updates and removal
 
-Online feeds start off in a new profile. **Upgrading keeps your previous choices**, so feeds you enabled can reconnect at startup. You can use local predictions offline once the separate model is connected. Read the [privacy guide](PRIVACY.md) before enabling reports, especially FT8, which shares your approximate area.
+Online feeds start off in a new profile. **Upgrading keeps your previous choices**, so feeds you enabled can reconnect at startup. You can use local predictions offline once the separate model is connected. Read the [privacy guide](https://github.com/gregweir/BandForecast/blob/v0.141.0/PRIVACY.md) before enabling reports, especially FT8, which shares your approximate area.
 
 Close BandForecast before updating. Extract the new version into a new folder and keep the old folder for rollback. These portable versions share settings, so going back won’t undo settings changes. To remove the app, delete its portable folder. Your profile and separate model remain. See the privacy guide for a full reset.
 

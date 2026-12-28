@@ -2,6 +2,11 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <RuntimeIdentifiers>win-x64;linux-x64;osx-x64;osx-arm64</RuntimeIdentifiers>
+    <IncludedModel Condition="'$(NtiaSetup)' == 'true'">true</IncludedModel>
+    <DefineConstants Condition="'$(NtiaSetup)' == 'true'">$(DefineConstants);NTIA_SETUP</DefineConstants>
+    <DefineConstants Condition="'$(IncludedModel)' == 'true'">$(DefineConstants);INCLUDED_MODEL</DefineConstants>
+    <SharedModelRuntime Condition="'$(IncludedModel)' == 'true'">true</SharedModelRuntime>
+    <DefineConstants Condition="'$(RuntimeIdentifier)' == 'linux-x64' and '$(LinuxStaticFortran)' == 'true'">$(DefineConstants);LINUX_STATIC_FORTRAN</DefineConstants>
     <DefineConstants Condition="Exists('PracticeOnly')">$(DefineConstants);PRACTICE_ONLY</DefineConstants>
     <DefineConstants Condition="'$(ExternalOnly)' == 'true'">$(DefineConstants);EXTERNAL_ONLY</DefineConstants>
     <DefineConstants Condition="'$(SharedModelRuntime)' == 'true'">$(DefineConstants);SHARED_MODEL_RUNTIME</DefineConstants>
@@ -17,5 +22,11 @@
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2"/>
     <PackageReference Include="Avalonia.BuildServices" Version="12.0.0" ExcludeAssets="all" PrivateAssets="all"/>
+    <PackageReference Include="SkiaSharp" Version="4.159.0"/>
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0"/>
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0"/>
+    <PackageReference Include="HarfBuzzSharp" Version="15.0.0.100"/>
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" Version="15.0.0.100"/>
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="15.0.0.100"/>
   </ItemGroup>
 </Project>

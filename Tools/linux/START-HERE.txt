@@ -1,0 +1,78 @@
+BandForecast 0.144.0 for Linux x64
+Developed by Greg Weir, VA1GW for Tartanleaf
+Published by Tartanleaf.com Inc.
+
+Start here
+----------
+Tested on Ubuntu 24.04 x64 with an X11 desktop. Use your regular account.
+You do not need sudo, a separate .NET installation or a Fortran compiler.
+
+1. In Files, right-click BandForecast-0.144.0-linux-x64.tar.gz and choose
+   Extract Here. Keep everything together in a folder you own.
+2. Open the extracted folder containing BandForecast and the model folder.
+   Right-click empty space and choose Open in Terminal.
+3. Type this command and press Enter.
+
+   ./BandForecast
+
+Prefer the terminal? In the folder containing the download, run these
+commands instead. Use an empty folder if you have extracted it before.
+
+   tar -xzf BandForecast-0.144.0-linux-x64.tar.gz
+   cd BandForecast-0.144.0-linux-x64
+   ./BandForecast
+
+Your first listen
+-----------------
+Choose Explore sample to practise offline. Sample conditions are made up.
+
+For your own route, enter your grid or find your town. Confirm your country
+and time zone. Choose Get prediction data and read the privacy explanation
+and NTIA terms. Only choose Agree and download if you accept them.
+
+The VOACAPL engine is included. The optional download is about 4.5 MB.
+NTIA sees your IP address. Your station details stay on this computer.
+The app saves 13 tables. Predictions then work offline. If you cancel or
+lose your connection, use Settings > Get prediction data to try again.
+
+Choose Show my prediction in setup. From Settings, save your changes and
+choose Use predictions on the dashboard if you are still in Sample.
+Listen now shows the band, mode and frequency. Predictions are experimental
+monthly estimates. Reception can differ. Listening advice gives no
+permission to transmit. Optional online feeds start off in a new profile.
+
+If the app will not open
+------------------------
+If you see Permission denied, open a terminal in the extracted folder.
+For a trusted, complete download on your local drive, run
+
+   chmod u+x ./BandForecast ./model/voacapl
+   ./BandForecast
+
+If files are missing, extract the entire .tar.gz again into a new folder.
+Start that copy and choose Use predictions if you are in Sample.
+ Keep the model and Notices folders intact.
+To check the extracted files against the included list, run
+
+   sha256sum --check --quiet SHA256SUMS
+
+No output means the listed files match. This checks file contents only.
+
+Upgrade, go back or remove
+--------------------------
+Close BandForecast first. Settings, favourites, reminders and downloaded
+tables are normally in ~/.local/share/BandForecast-Preview/ (press Ctrl+H
+in Files to see hidden folders). If XDG_DATA_HOME is set, look inside that
+directory instead. Keep a private backup of this profile before upgrading.
+
+Extract the new version separately. Keep the old folder. To go back,
+close the new app and run ./BandForecast in the old folder. If needed,
+keep a copy of the current profile and restore your backup while the app
+is closed. Preview versions may share the same profile.
+
+To uninstall, move only the extracted application folder to Trash.
+Your profile stays available for reinstall. To erase saved data too,
+remove BandForecast-Preview only after checking its name and making any
+backup you need. This affects every version using that profile.
+
+See PRIVACY.md and LICENSING.md in this folder.

@@ -1,8 +1,8 @@
 {
   "inputs": {
     "LICENSE": "2d1438274a3de458007d894158487aed34cdfaa0685210022f5f5f1687cb74b4",
-    "LICENSING.md": "d20ebbca87fc8035291663fa3c172182e0b7344977af5f75c10fffc1de8d1787",
-    "Desktop/packages.lock.json": "aca135a0ab3df5661dc5511c5b16e9157f1a570923edcdf7e436e093b0f67ce8",
+    "LICENSING.md": "4dbbe3f327ffddc01de541cb467276b5c9c398fc7ffacfe402b7bd85c954a006",
+    "Desktop/packages.lock.json": "abc0d9e271f7ca76fb134b0edf39dd816d9018ff1d7e6949ccab751bf739071e",
     "Core/Places.tsv.gz": "2eafa48cd0c5f1caf1c564a19b4c1b41411fe56bf0629dd0c58c0acf76ee4432",
     "Core/Countries.tsv": "5e51fed184117db5b87500e8b3577fc5a285bc1435121bb8280cc17de8b3bfba",
     "Core/GridHints.bin.gz": "a8e731637a800b97cc88cbedf57133d246f8b85e7ffca3f038e8ecf60818e34b",
@@ -17,9 +17,9 @@
     "Notices/HarfBuzzSharp.txt": "bc2eb4f37d574f9b1b67da2b17e14d151618850527d78f7323239e7518df5b77",
     "Notices/MicroCom.txt": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
     "Notices/MQTTnet.txt": "dafb7de77796bf6adf2544f7b27560f41b11b5be4391b2324e5a6fb335888ecd",
-    "Notices/Native-components.txt": "fb9d46cb43d34f9b5c80a3132676e3dc38e4b41e84489d4146da0ec57f4c7ca3",
+    "Notices/Native-components.txt": "616410f8a41e5c71462df96b479f331bce6d7a2106251c748db2672a1d299802",
     "Notices/NaturalEarth.txt": "8f9bbec12fd320d26c5d5e62e0d5acfaccb85e6e1fe075d25241b09f169388ac",
-    "Notices/Skia-HarfBuzz-third-party.txt": "98acf9d4d6083959988c884f630cdff760f94bfeb9acf57774653e08c23d1e45",
+    "Notices/Skia-HarfBuzz-third-party.txt": "b70e053cbb26d84ff54dc67076bff5263da30d37172068de35e4d7fbbfcaaed0",
     "Notices/SkiaSharp.txt": "bc2eb4f37d574f9b1b67da2b17e14d151618850527d78f7323239e7518df5b77",
     "Notices/Tmds.DBus.txt": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c"
   },

@@ -1,0 +1,21 @@
+BandForecast 0.144.0 for Windows x64
+Greg Weir, VA1GW | Tartanleaf.com Inc.
+
+1. Extract the whole ZIP to a new folder. Open BandForecast.exe.
+   This preview is unsigned. Keep Windows protections on.
+2. Choose Explore sample to practise offline with made-up conditions.
+   For experimental predictions, choose Get prediction data. Choose Read NTIA
+   terms, then Agree and download if you accept. You can do this
+   later in Settings. The VOACAPL engine is included.
+3. Find your town or enter your grid. Confirm your country and time zone.
+   Choose Show my prediction. Try the displayed frequency and mode.
+
+The one-time 4.5 MB request goes to NTIA. NTIA sees your IP address.
+No station details are sent. BandForecast checks the archive and saves
+13 tables without running the legacy installer. Predictions then work
+offline. If the transfer fails, retry later or use Sample.
+
+Predictions estimate typical monthly conditions. Reception can vary.
+Live reports and space weather are optional. This app does not transmit.
+Keep the model and Notices folders intact. See PRIVACY.md for storage
+and removal, LICENSING.md for credits and model/README.txt for runtime terms.
