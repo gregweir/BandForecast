@@ -9,11 +9,11 @@
 **What can I listen to now?** Pick a destination. BandForecast suggests a band, a frequency and a listening mode, shows the direction from your station and explains when to try again. It’s free, with no account or radio connection required.
 
 <p align="center">
-  <a href=".github/screenshots/dashboard.png"><img src=".github/screenshots/dashboard.png" width="39%" alt="Sample dashboard suggesting 14.250 MHz upper sideband for voice."></a>
-  <a href=".github/screenshots/planner.png"><img src=".github/screenshots/planner.png" width="56%" alt="Sample 24-hour planner with stars moving from 20 metres in the afternoon to 40 metres in the evening."></a>
+  <a href=".github/screenshots/dashboard.png"><img src=".github/screenshots/dashboard.png" width="39%" alt="Light dashboard for FN96ma toward London suggesting 7.180 MHz LSB for voice on 40 metres, with weak signals expected."></a>
+  <a href=".github/screenshots/planner.png"><img src=".github/screenshots/planner.png" width="56%" alt="Dark 24-hour planner from FN96ma toward London showing 40 metres in the afternoon and 80 metres overnight, in Halifax time."></a>
 </p>
 
-*Earlier preview with the fictional station at Maple Cove. Both screenshots show made-up conditions. Select either image to enlarge it.*
+*BandForecast 0.146.0 on Windows, listening from FN96ma toward London, UK. These experimental predictions show typical December conditions, not live reception reports. Select either image to enlarge it.*
 
 ## Open the app
 
