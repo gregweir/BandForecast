@@ -1,4 +1,4 @@
-BandForecast 0.144.0 for Linux x64
+BandForecast 0.145.0 for Linux x64
 Developed by Greg Weir, VA1GW for Tartanleaf
 Published by Tartanleaf.com Inc.
 
@@ -7,7 +7,7 @@ Start here
 Tested on Ubuntu 24.04 x64 with an X11 desktop. Use your regular account.
 You do not need sudo, a separate .NET installation or a Fortran compiler.
 
-1. In Files, right-click BandForecast-0.144.0-linux-x64.tar.gz and choose
+1. In Files, right-click BandForecast-0.145.0-linux-x64.tar.gz and choose
    Extract Here. Keep everything together in a folder you own.
 2. Open the extracted folder containing BandForecast and the model folder.
    Right-click empty space and choose Open in Terminal.
@@ -18,8 +18,8 @@ You do not need sudo, a separate .NET installation or a Fortran compiler.
 Prefer the terminal? In the folder containing the download, run these
 commands instead. Use an empty folder if you have extracted it before.
 
-   tar -xzf BandForecast-0.144.0-linux-x64.tar.gz
-   cd BandForecast-0.144.0-linux-x64
+   tar -xzf BandForecast-0.145.0-linux-x64.tar.gz
+   cd BandForecast-0.145.0-linux-x64
    ./BandForecast
 
 Your first listen

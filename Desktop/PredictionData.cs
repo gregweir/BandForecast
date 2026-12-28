@@ -42,7 +42,7 @@ internal sealed partial class Widget
 
     private Window DataConsent()
     {
-        var dialog=new Window{
+        var dialog=new ListeningWindow{
             Title="Get prediction data",Background=Background,RequestedThemeVariant=ActualThemeVariant,
             Width=500,Height=460,MinWidth=310,MinHeight=310,ShowInTaskbar=false,
             WindowStartupLocation=WindowStartupLocation.CenterOwner
@@ -126,13 +126,13 @@ internal sealed partial class Widget
             HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});
         Grid.SetRow(footer,1);layout.Children.Add(footer);
         dialog.Content=new Border{Padding=new Thickness(16),Child=layout,Background=Background};
-        dialog.Opened+=(_,_)=>explanation.Focus(NavigationMethod.Tab);
+        dialog.ReadOnOpen(explanation);
         return dialog;
     }
 
     private Window TermsWindow(string notice)
     {
-        var window=new Window{
+        var window=new ListeningWindow{
             Title="NTIA terms",Background=Background,RequestedThemeVariant=ActualThemeVariant,
             Width=540,Height=580,MinWidth=310,MinHeight=310,ShowInTaskbar=false,
             WindowStartupLocation=WindowStartupLocation.CenterOwner
@@ -159,7 +159,7 @@ internal sealed partial class Widget
         Grid.SetRow(back,1);
         layout.Children.Add(back);
         window.Content=new Border{Padding=new Thickness(16),Child=layout,Background=Background};
-        window.Opened+=(_,_)=>intro.Focus(NavigationMethod.Tab);
+        window.ReadOnOpen(intro);
         return window;
     }
 }

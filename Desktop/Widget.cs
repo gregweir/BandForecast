@@ -14,7 +14,7 @@ using static BandForecast.Core.SampleForecast;
 
 namespace BandForecast;
 
-internal sealed partial class Widget : Window
+internal sealed partial class Widget : ListeningWindow
 {
     private readonly ProfileStore store;
     private readonly IPlacement placement;
@@ -336,7 +336,7 @@ internal sealed partial class Widget : Window
                         summary.Focus(NavigationMethod.Tab);
                         summary.BringIntoView();
                     }
-                },DispatcherPriority.Loaded);
+                },ReadingPriority);
         }
         if(focusFirstDial && (listeningDial!=null || calculation==null || editing || historyOpen || activityOpen || rulesOpen || guideOpen || weatherOpen))
         {
@@ -345,7 +345,7 @@ internal sealed partial class Widget : Window
                 Dispatcher.UIThread.Post(()=>{
                     if(dial==listeningDial && FocusManager?.GetFocusedElement() is null or Window)
                         dial.Focus(NavigationMethod.Tab);
-                },DispatcherPriority.Loaded);
+                },ReadingPriority);
         }
 
     }

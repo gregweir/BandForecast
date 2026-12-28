@@ -176,14 +176,14 @@ internal sealed partial class Widget
                         zone.ItemsSource=ZoneChoices(suggestion);
                     zone.SelectedItem=suggestion;
                     Refresh();
-                    country.Focus(NavigationMethod.Tab);
+                    FocusReading(country);
                 }
-                else findTown.Focus(NavigationMethod.Tab);
+                else FocusReading(findTown);
             }
             var picker=TownPicker(Close,out var search);
             root.Children.Add(picker);
             scroll.Offset=default;
-            search.Focus();
+            FocusReading(search,NavigationMethod.Unspecified);
         }
         grid.TextChanging+=(_,_)=>
         {

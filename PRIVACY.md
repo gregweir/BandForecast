@@ -1,4 +1,4 @@
-# BandForecast 0.144.0 · Privacy on Windows and Linux
+# BandForecast 0.145.0 · Privacy on Windows and Linux
 
 **To stay offline**, choose **Explore sample**, leave the three online feeds off and skip external links. Sample uses made-up conditions. You can look up a town locally without sending the search anywhere. BandForecast requires no account or callsign and has no analytics or automatic crash reporting.
 

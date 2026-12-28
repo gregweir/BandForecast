@@ -24,7 +24,7 @@ for module in ("modules", "hfmufesw", "voa_lib", "wp10dwin", "voacapw"):
                     *flags, "-c", *sources], cwd=folder, check=True)
     objects = [str(Path(s).with_suffix(".o")) for s in sources]
     if module == "voacapw":
-        engine = out / "BandForecast-0.144.0-linux-x64/model/voacapl"
+        engine = out / "BandForecast-0.145.0-linux-x64/model/voacapl"
         subprocess.run([compiler, "-static-libgfortran", "-static-libgcc",
                         "-Wl,-Map,engine.map", "-B/usr/lib/gcc/x86_64-linux-gnu/13/",
                         "-B/usr/libexec/gcc/x86_64-linux-gnu/13/",

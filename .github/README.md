@@ -1,6 +1,6 @@
 # BandForecast
 
-[![Pre-release 0.144.0](badges/preview.svg)](../RELEASE-NOTES.md)
+[![Pre-release 0.145.0](badges/preview.svg)](../RELEASE-NOTES.md)
 [![Windows 11 x64](badges/platform.svg)](../START-HERE.txt)
 [![Linux x64](badges/linux.svg)](../Tools/linux/START-HERE.txt)
 [![MIT licence](badges/licence.svg)](../LICENSE)
@@ -17,12 +17,12 @@
 
 ## Open the app
 
-Find **0.144.0** on the [releases page](https://github.com/gregweir/BandForecast/releases). Under **Assets**, choose the file for your computer. The source files are for developers.
+Find **0.145.0** on the [releases page](https://github.com/gregweir/BandForecast/releases). Under **Assets**, choose the file for your computer. The source files are for developers.
 
 | Computer | File | First launch |
 | --- | --- | --- |
-| [Windows 11 x64](../START-HERE.txt) | `BandForecast-0.144.0-win-x64.zip` | Choose **Extract All**. Open **BandForecast.exe** in the new folder. |
-| [Linux x64](../Tools/linux/START-HERE.txt) | `BandForecast-0.144.0-linux-x64.tar.gz` | Extract the whole archive. Open a terminal in the folder containing BandForecast and run `./BandForecast`. |
+| [Windows 11 x64](../START-HERE.txt) | `BandForecast-0.145.0-win-x64.zip` | Choose **Extract All**. Open **BandForecast.exe** in the new folder. |
+| [Linux x64](../Tools/linux/START-HERE.txt) | `BandForecast-0.145.0-linux-x64.tar.gz` | Extract the whole archive. Open a terminal in the folder containing BandForecast and run `./BandForecast`. |
 
 Use your regular account. Keep the extracted files together. The Windows app is unsigned and may trigger a warning. If Windows blocks it or you’re unsure of its origin, stop and leave protections on. Linux testing covered Ubuntu 24.04 x64, including an X11 desktop.
 

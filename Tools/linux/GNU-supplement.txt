@@ -1,4 +1,4 @@
-BandForecast 0.144.0 Linux x64 | Selected GNU runtime notices
+BandForecast 0.145.0 Linux x64 | Selected GNU runtime notices
 
 The VOACAPL executable contains GCC 13.3 runtime code. See COPYING3,
 COPYING.RUNTIME and gcc-13-copyright.txt for the GNU runtime exception.

@@ -10,7 +10,7 @@ export FC="${FC:-gfortran-13}"
 [[ $(dotnet --version) == 10.0.405 && $("$FC" -dumpfullversion) == 13.3.0 ]] || { echo "See Tools/linux/BUILD.md for pinned tools" >&2; exit 1; }
 out=$(mktemp -d "$PWD/output-linux-XXXXXXXX")
 echo "Output: $out"
-name=BandForecast-0.144.0-linux-x64
+name=BandForecast-0.145.0-linux-x64
 dest="$out/$name"
 dotnet restore BandForecast.slnx --locked-mode --source https://api.nuget.org/v3/index.json
 dotnet build BandForecast.slnx -c Release --no-restore -p:UseSharedCompilation=false
@@ -33,7 +33,7 @@ cp Tools/linux/{START-HERE.txt,PRIVACY.md,LICENSING.md} "$dest/"
 cd "$dest"
 echo '423c39cd5f716e2513eed704dc80efad1d754bfd582553240344d3d6df9a12b3  model/voacapl' | sha256sum -c -
 echo '2436baeab500c8ea43dc8b50e7bfc1218d491fbf645d8d0f365cbadc1913abcc  model/NOTICE-NTIA.txt' | sha256sum -c -
-echo '91c370e30a9aecac91f7829b7b2a57f1b4f3575be9ac4c0e736f5f070da12ec5  model/GNU-supplement.txt' | sha256sum -c -
+echo '8c753aceb24f705eabc7b05acd1afd4fefb5e96f8a7b5840bd6b6b8852b37e4f  model/GNU-supplement.txt' | sha256sum -c -
 echo 'ca8fe9790ea1b97a085ecb939885e7cf6bbe02012a6f075dc049250f3659cd5a  model/GNU-objects.csv' | sha256sum -c -
 readelf -d model/voacapl >"$out/needed.txt"
 if grep -Ei 'gfortran|quadmath|libgcc|RPATH|RUNPATH' "$out/needed.txt"; then exit 1; fi
@@ -42,7 +42,7 @@ find . -type f -exec chmod 644 {} +
 find . -type d -exec chmod 755 {} +
 chmod 755 BandForecast model/voacapl createdump
 ./BandForecast --check
-# Retain the collation and permissions used for the original 0.144.0 manifest.
+# Retain the collation and permissions used for the original 0.145.0 manifest.
 find . -type f -print0 | LC_ALL=en_US.UTF-8 sort -z | xargs -0 sha256sum >"$out/manifest"
 cp "$out/manifest" SHA256SUMS
 chmod 600 SHA256SUMS
@@ -50,4 +50,4 @@ cmp SHA256SUMS "$OLDPWD/Tools/linux/payload.sha256"
 cd "$out"
 tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - "$name" | gzip -n -6 > "$name.tar.gz"
 sha256sum "$name.tar.gz" | tee SHA256SUMS
-echo 'd8313739a26122345fa671f08fd62bed094a95b104be02e6a2c27894d7a89ca3  BandForecast-0.144.0-linux-x64.tar.gz' | sha256sum -c -
+echo '1d51f40a50e2e7296016738e782ef0c0f370d1073bd29d18af1b0bcd6235bc7a  BandForecast-0.145.0-linux-x64.tar.gz' | sha256sum -c -
