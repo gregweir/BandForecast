@@ -90,8 +90,17 @@ internal sealed partial class Widget
         AutomationProperties.SetName(confirm,confirmation);
         updateSetupClock=()=>
         {
-            clock.Text=zone.SelectedItem is string id?"Local time  •  "+FirstListening.Clock(id,SessionNow):"Choose a time zone.";
-            AutomationProperties.SetHelpText(confirm,$"{country.SelectedItem}. {zone.SelectedItem}. {clock.Text}. Press Space to confirm.");
+            var now=SessionNow;
+            clock.Text=zone.SelectedItem is string id?"Local time  •  "+FirstListening.Clock(id,now):"Choose a time zone.";
+            var spokenClock=clock.Text;
+            if(OperatingSystem.IsLinux() && zone.SelectedItem is string selectedId)
+            {
+                var selectedZone=TimeZoneInfo.FindSystemTimeZoneById(selectedId);
+                var local=TimeZoneInfo.ConvertTime(now,selectedZone);
+                spokenClock="Local time. "+local.ToString("d MMMM, ",System.Globalization.CultureInfo.InvariantCulture)
+                    +SpokenTime(local,selectedZone,includeOffset:true);
+            }
+            AutomationProperties.SetHelpText(confirm,$"{country.SelectedItem}. {zone.SelectedItem}. {spokenClock}. Press Space to confirm.");
         };
         form.Children.Add(confirm);
         page.Children.Add(Card(form));

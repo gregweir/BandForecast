@@ -1,4 +1,4 @@
-# Rebuild BandForecast 0.145.0 on Ubuntu x64
+# Rebuild BandForecast 0.146.0 on Ubuntu x64
 
 This recipe reproduces the reviewed experimental Linux preview, including the Linux installation guide and GNU notices. Use the complete source ZIP extracted into a new directory. No developer checkout, station profile, scientific tables, RadioBook fixtures or separate prediction software are required.
 

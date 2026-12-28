@@ -33,7 +33,7 @@ internal sealed partial class Widget
         bool move=OperatingSystem.IsWindows() && Environment.GetCommandLineArgs().Contains("--move-check");
         var atlantic=TimeZoneInfo.FindSystemTimeZoneById("America/Halifax");
         var repeated=new DateTimeOffset(2026,11,1,1,0,0,TimeSpan.FromHours(-3));
-        if(SpokenTime(repeated,atlantic)==SpokenTime(repeated.ToOffset(TimeSpan.FromHours(-4)),atlantic))
+        if(SpokenTime(repeated,atlantic)==SpokenTime(repeated.AddHours(1).ToOffset(TimeSpan.FromHours(-4)),atlantic))
             throw new InvalidOperationException("Repeated station hour must have distinct spoken times");
         var twenty=SampleForecast.Bands.Single(b=>b.Metres==20);
         if(SpokenBandDial(twenty,"SSB voice")!="14.250 megahertz USB, SSB voice" ||

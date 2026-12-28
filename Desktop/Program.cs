@@ -27,6 +27,21 @@ internal sealed class App : Application
         }
         if (args.Contains("--check"))
         {
+            if(OperatingSystem.IsLinux())
+            {
+                var zone=TimeZoneInfo.FindSystemTimeZoneById("America/Halifax");
+                var day=new DateTimeOffset(2026,11,1,0,0,0,TimeSpan.FromHours(-3));
+                foreach(var (hour,minute,expected) in new[]{
+                    (0,0,"midnight"),(12,0,"noon"),(11,0,"11 AM"),(12,5,"12 oh 5 PM"),(18,30,"6 30 PM")})
+                {
+                    var time=day.AddHours(hour).AddMinutes(minute);
+                    if(Widget.SpokenTime(time,zone)!="Sunday "+expected)return 1;
+                }
+                var first=day.AddHours(1);
+                if(Widget.SpokenTime(first,zone)!="Sunday 1 AM, UTC minus 3 hours" ||
+                   Widget.SpokenTime(first.AddHours(1).ToOffset(TimeSpan.FromHours(-4)),zone)!="Sunday 1 AM, UTC minus 4 hours")return 1;
+                Console.WriteLine("PASS Linux spoken clocks and repeated station hours");
+            }
             var root=Directory.CreateTempSubdirectory("forecast-check-").FullName;
             var test = new ProfileStore(Path.Combine(root,"BandWatch"));
             if(!test.Read().NeedsSetup)return 1;

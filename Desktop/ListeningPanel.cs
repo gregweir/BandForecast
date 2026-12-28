@@ -17,10 +17,24 @@ internal sealed partial class Widget
     private bool focusPlannerSummary;
     private bool focusFirstDial;
     // A bare offset such as "-04:00" sounds like another time in NVDA.
-    private static string SpokenTime(DateTimeOffset time,TimeZoneInfo zone)
+    internal static string SpokenTime(DateTimeOffset time,TimeZoneInfo zone,bool includeOffset=false)
     {
-        var label=time.ToString("dddd h:mm tt",System.Globalization.CultureInfo.InvariantCulture);
-        if(!zone.IsAmbiguousTime(time))return label;
+        var culture=System.Globalization.CultureInfo.InvariantCulture;
+        var label=time.ToString("dddd h:mm tt",culture);
+        if(OperatingSystem.IsLinux())
+        {
+            // Orca can read the punctuation in numeric clocks as "colon".
+            var clock=(time.Hour,time.Minute) switch
+            {
+                (0,0)=>"midnight",
+                (12,0)=>"noon",
+                (_,0)=>time.ToString("h tt",culture),
+                (_,<10)=>time.ToString("h 'oh' m tt",culture),
+                _=>time.ToString("h mm tt",culture)
+            };
+            label=time.ToString("dddd ",culture)+clock;
+        }
+        if(!includeOffset && !zone.IsAmbiguousTime(time))return label;
         var offset=time.Offset.Duration();
         return label+$", UTC {(time.Offset<TimeSpan.Zero?"minus":"plus")} {offset.Hours} hours"+
             (offset.Minutes==0?"":$" {offset.Minutes} minutes");
@@ -33,7 +47,10 @@ internal sealed partial class Widget
         private sealed class ReadingPeer(ReadingText owner):ControlAutomationPeer(owner)
         {
             protected override string GetNameCore()=>((ReadingText)Owner).CurrentName?.Invoke()??AutomationProperties.GetName(Owner)??"";
-            protected override AutomationControlType GetAutomationControlTypeCore()=>AutomationControlType.Text;
+            protected override AutomationControlType GetAutomationControlTypeCore()=>
+                // These are standalone spoken summaries, not labels for input fields.
+                OperatingSystem.IsLinux() && Owner.Focusable
+                    ? AutomationControlType.Custom : AutomationControlType.Text;
         }
     }
     private static void ReadingStop(TextBlock line,string name)

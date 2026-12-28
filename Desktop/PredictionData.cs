@@ -50,7 +50,7 @@ internal sealed partial class Widget
         var body=Stack(10);
         body.Children.Add(Text("One download from NTIA",19,Ink,true));
         const string privacy="If you download, NTIA sees your IP address. Your callsign, location and settings stay on this computer. No automatic updates.";
-        var explanation=Text(privacy,15,Ink,true);
+        var explanation=Text(privacy,15,Ink,true,reading:OperatingSystem.IsLinux());
         ReadingStop(explanation,privacy+" Press Tab to review the terms.");
         body.Children.Add(explanation);
         body.Children.Add(Text("VOACAPL uses 13 tables for experimental predictions. BandForecast checks the 4.5 MB download and saves only the tables. It never runs the installer inside."));
@@ -139,13 +139,13 @@ internal sealed partial class Widget
         };
         var text=Stack(12);
         const string guide="Press Tab for the next sentence, Shift+Tab to go back, or Escape to close.";
-        var intro=Text(guide,14,Ink,true);
+        var intro=Text(guide,14,Ink,true,reading:OperatingSystem.IsLinux());
         ReadingStop(intro,guide);
         text.Children.Add(intro);
         // Keep every character of the verified notice, including sentence spacing.
         foreach(var sentence in System.Text.RegularExpressions.Regex.Split(notice,@"(?<=\. )(?=\S)"))
         {
-            var line=Text(sentence,15,Ink);
+            var line=Text(sentence,15,Ink,reading:OperatingSystem.IsLinux());
             ReadingStop(line,sentence);
             text.Children.Add(line);
         }
