@@ -19,6 +19,8 @@
 
 Find **0.146.0** on the [releases page](https://github.com/gregweir/BandForecast/releases). Under **Assets**, choose the file for your computer. The source files are for developers.
 
+**[Watch the installation and first forecast walkthrough (3:24)](https://youtu.be/LfHUQ0yMhX0)** — follow the Windows 11 and Linux setup for BandForecast 0.146.0, including checksum verification and optional prediction data.
+
 | Computer | File | First launch |
 | --- | --- | --- |
 | [Windows 11 x64](START-HERE.txt) | `BandForecast-0.146.0-win-x64.zip` | Choose **Extract All**. Open **BandForecast.exe** in the new folder. |
