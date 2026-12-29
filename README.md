@@ -39,6 +39,16 @@ Use your regular account. Keep the extracted files together. The Windows app is 
 
 Predictions describe typical conditions for the month. Optional FT8 and Reverse Beacon Network reports show what other receivers heard recently. A missing report doesn’t mean a band is closed. NOAA space weather gives separate context. Check the observation times. BandForecast never tunes or transmits, and a listening suggestion does not give you permission to transmit.
 
+## Got five minutes to try BandForecast?
+
+New to amateur radio? I’d especially like to hear from you. Choose **Explore sample** to try BandForecast free and offline without entering your location. Can you find a frequency and mode to try now, then use **24 hours** to pick another time? The sample uses made-up conditions. Predictions are experimental.
+
+[Send me a short note through Tartanleaf](https://www.tartanleaf.com/contact/) with your operating system and what helped or got in the way. The form asks for your name and email. Please leave out callsigns, locations, screenshots and logs.
+
+I’m preparing an application for free Windows code signing through SignPath. I’ll ask your permission before sharing any feedback with them.
+
+73, Greg Weir, VA1GW
+
 ## Moving from 0.141.0
 
 Extract into a new folder. This preview has separate settings, so enter your preferences again. It leaves the old installation and any separate VOACAPL or LogX_AI files alone. To go back, close BandForecast and reopen the old copy.
